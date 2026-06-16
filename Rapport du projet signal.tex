@@ -1,0 +1,871 @@
+\documentclass[12pt,a4paper]{report}
+
+% =========================
+% Packages
+% =========================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{array}
+\usepackage{chngcntr}
+\renewcommand{\thesubsection}{\thesection-\alph{subsection}}
+\renewcommand{\thechapter}{\Roman{chapter}}
+
+\renewcommand{\thesection}{\arabic{section}}
+
+\makeatletter
+\@addtoreset{section}{chapter}
+\makeatother
+
+\geometry{margin=2.5cm}
+\onehalfspacing
+
+% =========================
+\begin{document}
+% =========================
+
+% =====================================================
+% PAGE DE GARDE
+% =====================================================
+\begin{titlepage}
+  \centering
+  
+  % Logos
+  \begin{minipage}{0.25\textwidth}
+    \centering
+    \includegraphics[width=3cm]{logo_ujkz.jpeg}
+  \end{minipage}
+  
+  
+  \vspace{0.8cm}
+  
+  \textbf{\Large UNIVERSITÉ JOSEPH KI-ZERBO}\\
+  \vspace{0.2cm}
+  \textbf{Unité de Formation et de Recherche Sciences Exactes et Appliquées}\\
+  \vspace{0.2cm}
+  \textbf{Département Informatique - Master 1}\\
+  \vspace{0.2cm}
+  
+  \vspace{1cm}
+  
+  \fbox{
+    \begin{minipage}{0.9\textwidth}
+      \centering
+      \vspace{0.4cm}
+      \textbf{RAPPORT DE TRAVAUX PRATIQUES DE TRAITEMENT DE SIGNAL}\\
+      \vspace{0.2cm}
+      \textbf{}
+    \end{minipage}
+  }
+  
+  \vspace{1.2cm}
+  
+  
+  \textbf{Année académique : 2025 -- 2026}
+  
+  \vspace{0.8cm}
+  
+  \begin{minipage}{0.45\textwidth}
+    \raggedright
+    \textbf{Membres du groupe :}\\
+    SAWADOGO Abdoul Rahim\\
+    KISSOU René\\
+    
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.45\textwidth}
+    \raggedright
+    \textbf{Enseignant :}\\
+    Dr P. Justin KOURAOGO\\
+  \end{minipage}
+  \vfill
+  
+  \centering
+  \textbf{Ouagadougou, le 18 janvier 2026}
+  
+\end{titlepage}
+
+
+% =====================================================
+%\tableofcontents
+\newpage
+% =====================================================
+
+% =====================================================
+
+\section*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
+% =====================================================
+Dans les systèmes modernes de télécommunications, la transmission fiable de l’information sur de longues distances repose sur l’utilisation de signaux modulés. En effet, les signaux utiles tels que la voix, les données ou les images, appelés signaux modulants, sont généralement de basse fréquence et ne peuvent pas être transmis efficacement de manière directe à travers les canaux de propagation. Pour pallier cette limitation, ces signaux sont transposés sur une porteuse sinusoïdale de haute fréquence par un procédé appelé modulation.
+
+Parmi les principales techniques de modulation analogique figurent la modulation d’amplitude (AM) et la modulation de fréquence (FM). La modulation AM consiste à faire varier l’amplitude de la porteuse en fonction du signal modulant, tandis que la modulation FM repose sur la variation de la fréquence instantanée de la porteuse selon le signal d’information. Ces deux techniques sont largement utilisées dans les systèmes de radiodiffusion, de téléphonie ainsi que dans diverses applications industrielles.
+
+L’objectif de ces travaux pratiques est d’étudier, à l’aide du logiciel Matlab, les principes fondamentaux de la modulation et de la démodulation AM et FM. Il s’agit notamment de générer des signaux modulés à partir d’un signal sinusoïdal, d’analyser leurs expressions mathématiques, d’observer leurs représentations temporelles et fréquentielles, de déterminer les paramètres caractéristiques tels que l’indice de modulation, l’excursion en fréquence et la largeur de bande, et enfin d’évaluer les performances des démodulateurs, y compris en présence de défauts de synchronisation.
+
+Ces travaux pratiques permettent ainsi de mieux comprendre le comportement des signaux modulés, leurs contraintes spectrales et les différences fondamentales entre la modulation AM et la modulation FM, aussi bien du point de vue théorique que pratique.
+
+% =====================================================
+\chapter{Modulation AM et FM}
+% =====================================================
+
+\section*{Modulation AM}
+
+\section{ Le signal modulé AM}
+\subsection{ Expression du signal modulé AM}
+
+La modulation d’amplitude (AM) est une technique de modulation analogique dans laquelle l’amplitude d’une onde porteuse sinusoïdale de haute fréquence varie proportionnellement à l’amplitude du signal modulant, tandis que la fréquence et la phase de la porteuse restent constantes.
+
+Soit un signal modulant sinusoïdal donné par :
+\begin{equation}
+x(t) = A_x \cos(2\pi f_x t)
+\end{equation}
+où $A_x$ est l’amplitude du signal modulant et $f_x$ sa fréquence.
+
+La porteuse est définie par :
+\begin{equation}
+c(t) = A_c \cos(2\pi f_c t)
+\end{equation}
+où $A_c$ représente l’amplitude de la porteuse et $f_c$ sa fréquence, avec $f_c \gg f_x$.
+
+Le signal modulé en amplitude s’écrit alors :
+\begin{equation}
+s_{AM}(t) = A_c \left[ 1 + m \, x(t) \right] \cos(2\pi f_c t)
+\end{equation}
+où $m$ est l’indice de modulation d’amplitude.
+
+Dans le cas d’un signal modulant sinusoïdal, l’expression devient :
+\begin{equation}
+s_{AM}(t) = A_c \left[ 1 + m A_x \cos(2\pi f_x t) \right] \cos(2\pi f_c t)
+\end{equation}
+
+\subsection{le coefficient m}
+
+L’indice de modulation $m$ caractérise le degré de variation de l’amplitude de la porteuse. Pour une modulation correcte sans distorsion, il doit vérifier la condition :
+\begin{equation}
+0 \leq m \leq 1
+\end{equation}
+
+Lorsque $m > 1$, on parle de surmodulation, ce qui entraîne une distorsion du signal et rend la démodulation incorrecte. La modulation AM est simple à mettre en œuvre, mais elle présente une faible efficacité énergétique et une sensibilité élevée au bruit, ce qui constitue une de ses principales limitations.
+\subsection{la fonction ammod}
+
+La fonction ammod de Matlab permet de réaliser directement une modulation d’amplitude à porteuse conservée.
+Syntaxe utilisée:
+
+AMs = ammod(x, fc, fx);
+
+x : signal modulant
+
+fc : fréquence de la porteuse (100 Hz)
+
+fx : fréquence d’échantillonnage (10 Hz)
+
+AMs : signal modulé AM obtenu
+\subsection*{Analyse des tracés du signal modulé}
+\subsection{Tracé du signal modulé}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/im1.pdf}
+\caption{Tracé du signal modulé}
+\label{fig:xplusk}
+\end{figure}
+La figure correspond au signal modulé en amplitude obtenu à partir des paramètres définis lors du TP. On observe une porteuse sinusoïdale de fréquence $f_c = 100~\text{Hz}$ dont l’amplitude varie en fonction du signal modulant de fréquence $f_x = 10~\text{Hz}$.
+
+Les oscillations rapides du signal représentent la porteuse, tandis que l’enveloppe de variation lente de l’amplitude traduit la présence du signal modulant. Cette enveloppe suit fidèlement la forme du signal d’information.
+
+La modulation est correcte car l’indice de modulation vérifie la condition :
+\begin{equation}
+m = 0{,}5 < 1
+\end{equation}
+Ce qui garantit l’absence de surmodulation et permet une démodulation correcte du signal.
+Le tracé confirme que l’information est transmise par la variation de l’amplitude de la porteuse, ce qui caractérise la modulation AM.
+\subsection{Tracé de \(x(t)+K\)}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/x+k.png}
+\caption{Tracé du signal \(x(t)+K\)}
+\label{fig:xk}
+\end{figure}
+
+On observe que la courbe \(x(t)+K\) correspond exactement à l’enveloppe supérieure du signal modulé en amplitude. Cette enveloppe suit fidèlement les variations du signal modulant \(x(t)\), simplement translaté d’une constante positive \(K\) afin de garantir la positivité du signal.
+
+Cette observation met en évidence le principe fondamental de la modulation d’amplitude : l’information contenue dans le signal modulant est portée par les variations de l’amplitude de la porteuse. Par conséquent, le signal modulant peut être récupéré à partir de l’enveloppe du signal AM, ce qui justifie l’utilisation de détecteurs d’enveloppe pour la démodulation AM.
+
+Le signal \(x(t)+K\)  définit l’enveloppe du signal AM. Cette observation justifie le principe de la démodulation AM par détection de l’enveloppe.
+\subsection{Tracé du signal modulé en faisant varier l’indice de modulation \(m\)}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/m_ variations.png}
+\caption{Tracé du signal modulé en faisant varier l’indice de modulation}
+\label{fig:m_varier}
+\end{figure}
+Lorsque l’indice de modulation \(m\) augmente, l’amplitude du signal modulé varie de manière plus importante, ce qui se traduit par une enveloppe de plus en plus marquée.
+
+Pour \(m < 1\), la modulation est dite normale : l’enveloppe du signal AM reproduit fidèlement le signal modulant sans distorsion.
+
+Pour \(m = 1\), on atteint la limite de modulation. L’enveloppe touche alors l’axe zéro, ce qui correspond au maximum admissible sans distorsion.
+
+En revanche, pour \(m > 1\), il y a surmodulation. Dans ce cas, l’enveloppe se déforme et ne correspond plus au signal modulant, ce qui provoque une distorsion et rend la démodulation incorrecte.
+
+Ainsi, pour assurer une transmission AM correcte et une démodulation fiable, l’indice de modulation doit vérifier la condition :
+\[
+m \leq 1.
+\]
+
+
+\section{Analyse des tracés du spectre du signal modulé}
+
+\subsection{Tracé du  spectre d’amplitude théorique du signal modulé}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/f+fx.png}
+\caption{Tracé du spectre d’amplitude théorique du signal modulé}
+\label{fig:am_m}
+\end{figure}
+Le spectre d’amplitude théorique d’un signal modulé en amplitude (AM) est constitué de trois composantes fréquentielles principales. Il comporte une raie centrale située à la fréquence de la porteuse \(f_c\), ainsi que deux raies latérales symétriques situées aux fréquences \(f_c - f_x\) et \(f_c + f_x\), où \(f_x\) représente la fréquence du signal modulant.
+
+Les deux bandes latérales contiennent l’information utile du message, car elles résultent de la modulation du signal de base. En revanche, la raie de la porteuse, bien qu’elle concentre une part importante de la puissance du signal, ne transporte aucune information. Son rôle est essentiellement de faciliter la démodulation du signal AM au niveau du récepteur.
+
+\subsection{tracé le spectre du signal modulé}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/im5.png}
+\caption{Tracé du spectre du signal modulé}
+\label{fig:sig_m}
+\end{figure}
+Le spectre obtenu à partir de la transformée de Fourier du signal modulé en amplitude présente une raie centrale située à la fréquence de la porteuse \(f_c\), ainsi que deux bandes latérales symétriques localisées aux fréquences \(f_c - f_x\) et \(f_c + f_x\), où \(f_x\) désigne la fréquence du signal modulant.
+
+Ces composantes fréquentielles correspondent exactement aux prévisions du modèle théorique de la modulation d’amplitude, ce qui confirme la validité des résultats obtenus par simulation.
+La largeur de bande du signal modulé en amplitude est égale au double de la fréquence maximale du signal modulant. 
+
+\subsection{la largeur de bande B occupée par le signal modulé}
+Dans notre cas, le signal modulant ayant une fréquence de 10 Hz, la largeur de bande occupée par le signal AM est de 20 Hz.
+
+
+\subsection{Tracé du spectre du signal modulé en faisant varier \(m\)}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/im6.png}
+\caption{Tracé du spectre du signal modulé en faisant varier \(m\)}
+\label{fig:sim_v}
+\end{figure}
+
+En analysant les graphiques, on peut en déduire que l’indice de modulation $m$ régit la répartition de la puissance entre la porteuse et l’information. En effet, plus $m$ augmente, plus l’amplitude des raies latérales situées aux fréquences $f_c \pm f_x$ s’élève par rapport à la raie centrale à la fréquence $f_c$.  
+
+Cependant, malgré ces variations d’amplitude, la largeur de bande $B$ occupée par le signal reste constante et égale à $2f_x$ (soit $20\,\text{Hz}$), ce qui confirme que l’encombrement spectral en modulation d’amplitude (AM) est indépendant de l’indice de modulation.
+
+\section{Démodulation du signal AM}
+
+\subsection{Génération d'un filtre passe  }
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/im7.png}
+\caption{Réponse fréquentielle du filtre passe-bas de Butterworths}
+\label{fig:freque}
+\end{figure}
+
+Un filtre passe-bas de Butterworth d’ordre 5 a été généré afin d’extraire le signal modulant lors de la démodulation. La fréquence de coupure est choisie en fonction de la largeur de bande du signal AM, ce qui permet d’éliminer les composantes hautes fréquences tout en conservant le signal utile.
+
+\subsection{ la fonction amdemod de matlab}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/im8.png}
+\caption{Signal démodulé AM \(x_1\)}
+\label{fig:demo}
+\end{figure}
+À l’aide de la fonction \texttt {amdemod} de Matlab et d’un filtre passe-bas de Butterworth, le signal modulé AM a été démodulé. Le signal obtenu correspond au signal modulant original, ce qui montre que la démodulation AM permet de récupérer correctement l’information transmise lorsque l’indice de modulation est inférieur à 1.
+
+\subsection{Signal modulé et signal démodulé}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/im9.png}
+\caption{Comparaison du signal modulant x et du signal démodulé \(x_1\)}
+\label{fig:compa}
+\end{figure}
+Le signal démodulé est très proche du signal modulant original. Cela montre que la démodulation AM permet de récupérer correctement l’information transmise lorsque l’indice de modulation est inférieur à 1 et que le filtrage est correctement choisi.
+
+% =====================================================
+\section*{Modulation FM}
+% =====================================================
+
+\section*{1. Expression du signal modulé FM}
+En modulation de fréquence, la fréquence instantanée de la porteuse varie proportionnellement au signal modulant. Le signal FM est obtenu en ajoutant à la phase de la porteuse l’intégrale du signal modulant pondérée par la sensibilité de modulation.
+
+En modulation de fréquence (FM), l’information est transmise par la variation de la fréquence instantanée de la porteuse en fonction du signal modulant. L’amplitude de la porteuse reste constante, seule sa fréquence varie proportionnellement au signal d’information.
+
+L’expression mathématique du signal modulé en fréquence est donnée par :
+\[
+s_{FM}(t)=A_c \cos\left(2\pi f_c t + k_f \int_0^t x(\tau)\, d\tau \right)
+\]
+où :
+\begin{itemize}
+\item \(A_c\) est l’amplitude de la porteuse,
+\item \(f_c\) est la fréquence de la porteuse,
+\item \(x(t)\) est le signal modulant,
+\item \(k_f\) est la sensibilité de modulation en fréquence.
+\end{itemize}
+
+Si l’on prend \(k_f = 1\), l’expression devient :
+\[
+s_{FM}(t)=A_c \cos\left(2\pi f_c t + \int_0^t x(\tau)\, d\tau \right).
+\]
+
+Dans notre cas, le signal modulant est sinusoïdal et s’écrit :
+\[
+x(t)=A_x \cos(2\pi f_x t).
+\]
+
+Son intégrale est :
+\[
+\int x(t)\, dt=\frac{A_x}{2\pi f_x}\sin(2\pi f_x t).
+\]
+
+En substituant cette expression dans l’équation du signal FM, on obtient :
+\[
+s_{FM}(t)=A_c \cos\left(2\pi f_c t + \frac{A_x}{2\pi f_x}\sin(2\pi f_x t)\right).
+\]
+
+Cette forme met en évidence que la fréquence instantanée de la porteuse varie sinusoïdalement en fonction du signal modulant, ce qui constitue le principe fondamental de la modulation de fréquence.
+
+
+\section*{ 2. Excursion en fréquence et indice de modulation}
+En modulation de fréquence, la fréquence instantanée du signal FM est donnée par :
+\[
+f_i(t)=f_c+k_f x(t)
+\]
+où :
+\begin{itemize}
+\item \(f_c\) est la fréquence de la porteuse,
+\item \(x(t)\) est le signal modulant,
+\item \(k_f\) est la sensibilité de modulation en fréquence.
+\end{itemize}
+
+L’excursion en fréquence \(\Delta f\) représente la variation maximale de la fréquence instantanée autour de la fréquence de la porteuse. Elle est définie par :
+\[
+\Delta f = k_f A_x
+\]
+où \(A_x\) est l’amplitude du signal modulant.
+
+Dans notre cas, avec \(k_f = 1\) et \(A_x = 1\), on obtient :
+\[
+\Delta f = 1 \times 1 = 1~\text{Hz}.
+\]
+
+L’indice de modulation FM \(\beta\) est défini comme le rapport entre l’excursion en fréquence et la fréquence du signal modulant :
+\[
+\beta = \frac{\Delta f}{f_x}.
+\]
+
+Avec \(\Delta f = 1~\text{Hz}\) et \(f_x = 10~\text{Hz}\), on obtient :
+\[
+\beta = \frac{1}{10} = 0{,}1.
+\]
+
+Cette valeur indique que la modulation est une **FM à bande étroite** (NFM), car \(\beta \ll 1\). Dans ce cas, la fréquence instantanée varie faiblement autour de la fréquence de la porteuse, et le spectre du signal FM reste concentré autour de \(f_c\).
+
+
+\section*{Analyse des tracés}
+
+\section*{Tracé du signal modulé FM}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/im10.png}
+\caption{Tracé du signal modulé FM}
+\label{fig:signfm}
+\end{figure}
+
+\section*{ 3. la fonction fmmod }
+À l’aide de la fonction \texttt{fmmod} de MATLAB, le signal modulé en fréquence a été généré. Contrairement à la modulation d’amplitude, l’amplitude du signal FM reste constante tandis que sa fréquence instantanée varie en fonction du signal modulant.
+
+La modulation FM permet ainsi de transmettre l’information par la variation de la fréquence de la porteuse, ce qui la rend beaucoup plus résistante au bruit que la modulation AM, dont l’information est portée par l’amplitude, plus sensible aux perturbations.
+
+\section*{4. Spectre d’amplitude du signal modulé AM et FM}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/im11.png}
+\caption{Comparaison des spectres AM et FM}
+\label{fig:spfm}
+\end{figure}
+Le spectre d’amplitude du signal modulé en fréquence est constitué de nombreuses bandes latérales réparties autour de la fréquence de la porteuse. Contrairement à la modulation AM, l’énergie du signal FM est étalée sur une bande de fréquences plus large. Cette répartition rend la modulation FM plus résistante au bruit, au prix d’une occupation spectrale plus importante.
+
+La modulation AM est plus économique en bande passante, tandis que la modulation FM offre une meilleure qualité de transmission au prix d’une bande passante plus large.
+\section*{ 5. La fonction fmdemod de Matlab}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/im12.png}
+\caption{Signal démodulé FM \(x_2\)}
+\label{fig:sigdem}
+\end{figure}
+À l’aide de la fonction fmdemod de Matlab, le signal modulé en fréquence a été démodulé. Le signal obtenu correspond au signal modulant original, ce qui confirme la bonne restitution de l’information transmise par modulation FM.
+\section*{6. Comparaison des signaux}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/13.png}
+\caption{Comparaison des signaux}
+\label{fig:comsig}
+\end{figure}
+Le signal démodulé AM et le signal démodulé FM reproduisent le signal modulant original. Cependant, le signal démodulé FM est généralement plus fidèle que celui issu de la démodulation AM, ce qui montre que la modulation FM est plus résistante au bruit et aux distorsions.
+Les deux techniques permettent la transmission de l’information, mais la modulation FM offre de meilleures performances au prix d’une bande passante plus large.
+% =====================================================
+\section*{Démodulation cohérente avec problème de synchronisation}
+% =====================================================
+
+\section*{Réalisation de la démodulation AM et FM}
+Lorsque l’oscillateur du récepteur n’est pas parfaitement synchronisé avec celui de l’émetteur, la démodulation AM est fortement affectée et le signal récupéré est déformé. En revanche, la modulation FM montre une meilleure résistance à l’erreur de synchronisation, ce qui confirme sa robustesse face aux imperfections du récepteur.
+
+\subsection*{Tracé des signaux}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/im13.png}
+\caption{Comparaison des signaux}
+\label{fig:cm}
+\end{figure}
+La synchronisation en fréquence est cruciale pour la démodulation cohérente. Une erreur de synchronisation affecte beaucoup plus la modulation AM que la modulation FM, ce qui explique l’utilisation privilégiée de la FM dans les systèmes nécessitant une meilleure robustesse.
+
+% =====================================================
+\chapter{Modulation FM}
+% =====================================================
+
+\section*{Objectifs}
+Comprendre les fondements théoriques de la modulation de fréquence (FM) et de la 
+démodulation FM. 
+Mettre en évidence les principales caractéristiques d’un signal modulé FM. 
+Examiner les effets d’un canal bruité gaussien (AWGN) sur un signal modulé FM. 
+
+\section*{Préparation}
+\section{Expression d’un signal modulé en fréquence (FM)}
+
+Un signal modulé en fréquence s’écrit sous la forme :
+
+\begin{equation}
+s(t) = A_c \cos \Bigg( 2\pi f_c t + K_f \int x(t)\, dt \Bigg)
+\end{equation}
+
+où : 
+\begin{itemize}
+    \item $A_c$ est l’amplitude de la porteuse,
+    \item $f_c$ est la fréquence de la porteuse,
+    \item $x(t)$ est le signal modulant,
+    \item $K_f$ est la constante de sensibilité en fréquence.
+\end{itemize}
+
+\subsection{Cas d’un signal modulant sinusoïdal}
+
+On considère un signal modulant sinusoïdal de la forme :
+
+\begin{equation}
+x(t) = A_x \cos(2\pi f_x t)
+\end{equation}
+
+où :
+\begin{itemize}
+    \item $A_x$ est l’amplitude du signal modulant,
+    \item $f_x$ est la fréquence du signal modulant.
+\end{itemize}
+\section{Fréquence instantanée du signal FM et excursion maximale en fréquence }
+\subsubsection{Fréquence instantanée du signal FM}
+
+La fréquence instantanée du signal FM est donnée par :
+
+\begin{equation}
+f_i(t) = f_c + K_f x(t)
+\end{equation}
+
+En remplaçant $x(t)$ par son expression sinusoïdale, on obtient :
+
+\begin{equation}
+f_i(t) = f_c + K_f A_x \cos(2\pi f_x t)
+\end{equation}
+
+\subsubsection{Excursion maximale en fréquence}
+
+L’excursion maximale en fréquence $\Delta f$ correspond à la variation maximale de la fréquence instantanée autour de la fréquence de la porteuse $f_c$ :
+
+\begin{equation}
+\Delta f = K_f A_x
+\end{equation}
+
+\subsubsection{Indice de modulation FM}
+
+L’indice de modulation FM $\beta$ est défini comme le rapport entre l’excursion maximale en fréquence et la fréquence du signal modulant :
+
+\begin{equation}
+\beta = \frac{\Delta f}{f_x} = \frac{K_f A_x}{f_x}
+\end{equation}
+
+Cette relation montre que l’indice de modulation dépend à la fois de l’amplitude du signal modulant $A_x$, de sa fréquence $f_x$ et de la constante de sensibilité en fréquence $K_f$.
+
+
+\subsubsection{Fréquence instantanée du signal FM}
+
+La fréquence instantanée $f_i(t)$ est définie comme la dérivée de la phase du signal FM :
+
+\begin{equation}
+f_i(t) = \frac{1}{2\pi} \frac{d}{dt} \Big( 2\pi f_c t + K_f \int x(t)\, dt \Big)
+\end{equation}
+
+En effectuant la dérivation, on obtient :
+
+\begin{equation}
+f_i(t) = f_c + K_f\, x(t)
+\end{equation}
+
+Cette expression montre que la fréquence instantanée varie autour de la fréquence de la porteuse $f_c$, proportionnellement à l’amplitude du signal modulant $x(t)$.
+
+\section{Différence entre la modulation FM étroite (NFM) et la modulation FM large (WFM)}
+
+La différence entre une modulation FM étroite (NFM : \textit{Narrowband Frequency Modulation}) et une modulation FM large (WFM : \textit{Wideband Frequency Modulation}) repose essentiellement sur la valeur de l’indice de modulation $\beta$.
+
+\subsubsection{Modulation FM étroite (NFM)}
+
+La FM est dite étroite lorsque l’indice de modulation est faible :
+
+\begin{equation}
+\beta \ll 1
+\end{equation}
+
+Dans ce cas : 
+\begin{itemize}
+    \item la variation de la fréquence instantanée est faible,
+    \item le spectre du signal est étroit et comporte peu de bandes latérales,
+    \item l’occupation spectrale est réduite.
+\end{itemize}
+
+La NFM est principalement utilisée dans les systèmes de radiocommunication où la bande passante est limitée.
+
+\subsubsection{Modulation FM large (WFM)}
+
+La FM est dite large lorsque l’indice de modulation est élevé :
+
+\begin{equation}
+\beta \gg 1
+\end{equation}
+
+Dans ce cas :
+\begin{itemize}
+    \item la variation de la fréquence instantanée est importante,
+    \item le spectre du signal est large avec de nombreuses bandes latérales,
+    \item la qualité du signal est meilleure et plus robuste face au bruit.
+\end{itemize}
+
+La WFM est utilisée dans les systèmes nécessitant une haute qualité de transmission, comme la radiodiffusion FM.
+
+En résumé, la NFM privilégie une faible occupation spectrale au détriment de la qualité, tandis que la WFM offre une meilleure robustesse au bruit et une meilleure fidélité du signal, au prix d’une bande passante plus large.
+
+\section{Bande de Carson}
+
+La \textbf{bande de Carson} est une règle empirique permettant d’estimer la largeur de bande occupée par un signal modulé en fréquence (FM). Elle fournit une approximation simple de la bande passante nécessaire pour transmettre l’essentiel de la puissance du signal FM.
+
+Elle est donnée par l’expression : 
+
+\begin{equation}
+B \approx 2 \, (\Delta f + f_x)
+\end{equation}
+
+où : 
+\begin{itemize}
+    \item $\Delta f$ est l’excursion maximale en fréquence,
+    \item $f_x$ est la fréquence maximale du signal modulant.
+\end{itemize}
+
+En introduisant l’indice de modulation $\beta = \frac{\Delta f}{f_x}$, la bande de Carson peut également s’écrire :
+
+\begin{equation}
+B \approx 2 \, f_x \, (\beta + 1)
+\end{equation}
+
+Cette relation montre que la bande passante d’un signal FM dépend à la fois :
+\begin{itemize}
+    \item de la déviation en fréquence $\Delta f$,
+    \item de la fréquence du signal modulant $f_x$.
+\end{itemize}
+
+Lorsque l’indice de modulation $\beta$ augmente, le nombre de bandes latérales significatives croît également, ce qui élargit la bande occupée par le signal FM.
+
+La bande de Carson est largement utilisée en pratique car elle permet d’estimer rapidement la largeur de bande nécessaire à la transmission d’un signal FM, en tenant compte d’environ 98\,\% de la puissance totale du signal.
+\section{Cohérence entre la bande de base stéréo et l’espacement de 200~kHz}
+
+Pour un signal stéréo FM, le signal multiplex occupe en bande de base une largeur :
+
+\begin{equation}
+W = 53~\text{kHz}
+\end{equation}
+
+En radiodiffusion FM, la déviation maximale en fréquence est généralement :
+
+\begin{equation}
+\Delta f = 75~\text{kHz}
+\end{equation}
+
+La largeur de bande du signal FM peut alors être estimée à l’aide de la règle de Carson :
+
+\begin{equation}
+B \approx 2 \, (\Delta f + W)
+\end{equation}
+
+En remplaçant par les valeurs numériques :
+
+\begin{equation}
+B \approx 2 \, (75 + 53) = 256~\text{kHz}
+\end{equation}
+
+\subsubsection{Analyse de la cohérence}
+
+L’espacement entre deux sous-porteuses est de 200~kHz. La largeur de bande estimée par la règle de Carson est légèrement supérieure à cette valeur, ce qui peut sembler non cohérent à première vue. Toutefois :
+
+\begin{itemize}
+    \item la règle de Carson est une approximation conservatrice,
+    \item la majeure partie de la puissance du signal est contenue dans une bande légèrement inférieure à 256~kHz,
+    \item des filtres d’émission et des masques spectraux sont utilisés pour limiter les interférences entre canaux adjacents.
+\end{itemize}
+
+Oui, cet espacement de 200~kHz est globalement cohérent avec une bande de base stéréo de 53~kHz, à condition d’utiliser un contrôle strict de la déviation en fréquence et des filtres adaptés. Ce compromis permet d’assurer une bonne qualité de transmission tout en limitant les interférences entre canaux voisins.
+
+
+\section{Analyse théorique du signal FM sous Matlab}
+
+\section*{Analyse des tracés}
+
+\subsection{ Tracé du signal modulant \(x(t)\)}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/1.png}
+\caption{Tracé du signal modulant \(x(t)\)}
+\label{fig:xplusk}
+\end{figure}
+
+Le signal modulant est une sinusoïde d’amplitude 1 V et de fréquence 10 Hz, générée et correctement échantillonnée à 1 kHz.
+\subsection{  La fonction fmmod du signal modulé FM}
+\begin{verbatim}
+s_FM = fmmod(x, fc, fs, freqdev);
+\end{verbatim}
+\begin{table}[h]
+    \centering
+    \begin{tabular}{|l|p{10cm}|}
+        \hline
+        \textbf{Paramètre} & \textbf{Rôle} \\ \hline
+        \texttt{x} & Le signal message (modulant). C'est l'information que vous voulez transmettre. \\ \hline
+        \texttt{fc} & La fréquence de la porteuse (\textit{Carrier Frequency}). \\ \hline
+        \texttt{fs} & La fréquence d'échantillonnage (\textit{Sampling Frequency}). \\ \hline
+        \texttt{freqdev} & L'excursion en fréquence ($\Delta f$). Elle définit de combien la fréquence de la porteuse dévie par rapport à $f_c$ pour une amplitude unité de $x$. \\ \hline
+    \end{tabular}
+    \caption{Description des paramètres de la fonction fmmod}
+\end{table}
+La fonction \texttt{fmmod} : Elle calcule automatiquement l'intégration du signal modulant $x(t)$ pour faire varier la phase de la porteuse. La formule mathématique sous-jacente est :
+
+\[
+s_{FM}(t) = \cos\left(2\pi f_c t + 2\pi \Delta f \int_{0}^{t} x(\tau) d\tau\right)
+\]
+
+L'argument \texttt{freqdev} : Il représente la sensibilité de fréquence. Plus cette valeur est élevée, plus l'écart entre la fréquence minimale et maximale du signal modulé sera grand.
+
+\subsection{  Tracé du signal modulé FM}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/2.png}
+\caption{Tracé du signal modulé FM}
+\label{fig:xplusk}
+\end{figure}
+\begin{itemize}
+    \item Lorsque le signal modulant $x(t)$ est à son maximum positif, la fréquence de $s_{FM}$ est maximale (les arches de la sinusoïde sont très serrées).
+    \item Lorsque $x(t)$ est à son minimum négatif, la fréquence de $s_{FM}$ est minimale (la sinusoïde s'étire).
+    \item Contrairement à la modulation AM, l'enveloppe (l'amplitude maximale) du signal FM reste parfaitement constante à 1~V.
+\end{itemize}
+
+\subsection{ Tracé du signal modulé en faisant varier la déviation de fréquence}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/3.png}
+\caption{Tracé du signal modulé en faisant varier la déviation de fréquence}
+\label{fig:xplusk}
+\end{figure}
+\begin{description}
+    \item[Pour $\Delta f=1$ ($\beta=0.1$) :] Le signal ressemble presque à une sinusoïde pure à 100~Hz. La variation de fréquence est quasi invisible à l'œil nu. On parle de FM à bande étroite (NBFM - \textit{Narrowband FM}).
+    
+    \item[Pour $\Delta f=10$ ($\beta=1$) :] On commence à percevoir un léger changement de rythme dans les oscillations, mais cela reste discret.
+    
+    \item[Pour $\Delta f=50$ et $100$ ($\beta=5$ et $10$) :] L'effet est flagrant. Les zones où le signal ``accélère'' (fréquence haute) et ``ralentit'' (fréquence basse) sont très marquées. On est en FM à large bande (WBFM - \textit{Wideband FM}).
+\end{description}
+
+\textbf{Indice de modulation $\beta$ :} Plus $\beta$ est grand, plus l'excursion de fréquence est importante par rapport à la fréquence du message. Cela signifie que l'information occupe une place plus importante dans le spectre.
+
+L'indice de modulation en FM est défini par le rapport entre la déviation fréquentielle et la fréquence du signal modulant :
+
+\begin{equation}
+    \beta = \frac{\Delta f}{f_x}
+\end{equation}
+
+\subsubsection*{Tableau des indices de modulation}
+
+Dans cet exemple, avec $f_x = 10$~Hz :
+
+\begin{table}[h]
+    \centering
+    \begin{tabular}{|l|l|c|l|}
+        \hline
+        \textbf{Déviation ($\Delta f$)} & \textbf{Calcul ($\beta = \Delta f / 10$)} & \textbf{Indice ($\beta$)} & \textbf{Type de FM} \\ \hline
+        1 Hz   & 1/10   & 0.1 & Bande étroite (NBFM) \\ \hline
+        10 Hz  & 10/10  & 1   & Transition           \\ \hline
+        50 Hz  & 50/10  & 5   & Large bande (WBFM)   \\ \hline
+        100 Hz & 100/10 & 10  & Large bande (WBFM)   \\ \hline
+    \end{tabular}
+    \caption{Classification du type de modulation selon l'excursion fréquentielle.}
+\end{table}
+\subsection{ Tracé du spectre d’amplitude du signal modulé FM}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/4.png}
+\caption{Tracé du spectre d’amplitude du signal modulé FM}
+\label{fig:xplusk}
+\end{figure}
+\begin{itemize}
+    \item Le spectre d'un signal FM est composé d'une raie centrale à la fréquence de la porteuse ($f_c$) et de plusieurs paires de raies latérales situées à $f_c \pm n \cdot f_x$.
+    \item \textbf{Amplitude des raies :} Contrairement à l'AM, l'amplitude de la porteuse en FM diminue au profit des raies latérales à mesure que l'indice de modulation $\beta$ augmente.
+    \item \textbf{Symétrie :} Le spectre est symétrique par rapport à la fréquence $f_c = 100$~Hz.
+\end{itemize}
+
+\subsubsection*{Tracé du spectre en faisant varier la déviation de fréquence}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/5.png}
+\caption{Tracé du spectre en faisant varier la déviation de fréquence}
+\label{fig:xplusk}
+\end{figure}
+\begin{itemize}
+    \item \textbf{Augmentation du nombre de raies :} Plus $\Delta f$ (et donc $\beta$) augmente, plus le nombre de raies secondaires significatives autour de la porteuse augmente.
+    \item \textbf{Affaiblissement de la porteuse :} Pour $\Delta f=1$, la raie à 100~Hz est dominante. Pour $\Delta f=100$, l'énergie est ``étalée'' sur une plage beaucoup plus large, et l'amplitude de la raie centrale diminue fortement.
+    \item \textbf{Largeur de bande :} On observe visuellement que l'encombrement fréquentiel s'élargit proportionnellement à $\Delta f$.
+\end{itemize}
+
+\subsubsection*{Détermination de l'occupation spectrale (Règle de Carson)}
+
+L'occupation spectrale théorique $B$ se calcule avec la formule :
+\begin{equation}
+    B = 2(\Delta f + f_x)
+\end{equation}
+
+\begin{table}[h]
+    \centering
+    \begin{tabular}{|c|c|c|l|}
+        \hline
+        \textbf{$\Delta f$ (Hz)} & \textbf{$f_x$ (Hz)} & \textbf{Bande de Carson ($B$)} & \textbf{Commentaire} \\ \hline
+        1   & 10 & 22 Hz  & Spectre très étroit, proche d'une raie pure. \\ \hline
+        10  & 10 & 40 Hz  & La bande commence à s'élargir.               \\ \hline
+        50  & 10 & 120 Hz & L'occupation devient significative.          \\ \hline
+        100 & 10 & 220 Hz & Large bande, l'énergie est très dispersée.   \\ \hline
+    \end{tabular}
+    \caption{Calcul de la largeur de bande occupée selon la règle de Carson.}
+\end{table}
+
+
+
+L’augmentation de la déviation en fréquence entraîne une augmentation de l’indice de modulation et un élargissement progressif du spectre du signal FM. L’occupation spectrale est bien estimée par la règle de Carson, ce qui confirme la cohérence entre la théorie et les résultats de simulation sous MATLAB. La FM offre ainsi une meilleure robustesse au bruit au prix d’une consommation de bande passante plus importante.
+\subsection{La fonction fmdemod}
+\begin{center}
+    \texttt{x2 = fmdemod(s\_FM, fc, fs, freqdev);}
+\end{center}
+
+\begin{description}
+    \item[Synchronisation des paramètres :] Si la valeur de \texttt{freqdev} (déviation) passée à \texttt{fmdemod} est différente de celle utilisée dans \texttt{fmmod}, l'amplitude du signal démodulé $x_2$ sera incorrecte (elle sera soit trop grande, soit trop petite).
+    
+    \item[Amplitude de sortie :] En FM, la démodulation restitue un signal dont l'amplitude correspond aux variations de fréquence. Si tout est bien paramétré, $x_2$ devrait être quasiment identique à votre signal modulant d'origine $x$.
+\end{description}
+\subsection{ Tracé du signal modulant \(x(t)\) et du signal démodulé \(x_2(t)\)}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/6.png}
+\caption{Comparaison du signal modulant et du signal démodulé FM}
+\label{fig:xplusk}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Superposition parfaite :} Les deux courbes sont quasiment identiques. Cela signifie que le démodulateur \texttt{fmdemod} a réussi à extraire l'information fréquentielle et à la convertir à nouveau en variations d'amplitude.
+    \item \textbf{Amplitude :} L'amplitude de $x_2$ est la même que celle de $x$ (1~V). Cela confirme que la sensibilité de fréquence utilisée à la démodulation était bien la même qu'à la modulation.
+    \item \textbf{Qualité :} Dans un environnement idéal (sans bruit), la démodulation FM est extrêmement fidèle. On ne remarque ni déphasage significatif, ni distorsion apparente de la forme d'onde.
+\end{itemize}
+
+\subsection{Réalisation de la démodulation du signal FM}
+Lorsque la fréquence de l’oscillateur de réception diffère de celle de la porteuse, le signal démodulé présente une distorsion notable. Cette erreur de fréquence entraîne une dégradation de la restitution du signal modulant, montrant ainsi la sensibilité de la démodulation FM à la précision de l’oscillateur local.
+
+\subsubsection{Tracé des signaux}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/7.png}
+\caption{Comparaison du signal modulant et du signal démodulé FM}
+\label{fig:xplusk}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Le décalage vertical (Offset DC) :} Le signal démodulé $x_2$ n'est plus centré sur 0. Il a ``glissé'' vers le haut ou vers le bas (selon le signe du décalage).
+    \item \textbf{Forme conservée :} La forme sinusoïdale du message est préservée, mais elle oscille autour d'une valeur moyenne non nulle.
+\end{itemize}
+
+\section{Démodulation FM en présence du bruit}
+
+
+\subsection{ Tracé des signaux}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/8.png}
+\caption{ le signal modulé FM bruité.}
+\label{fig:xplusk}
+\end{figure}
+Le signal modulé FM bruité est obtenu en ajoutant un bruit gaussien blanc au signal FM à l’aide de la fonction \texttt{awgn} de MATLAB. Le niveau de bruit est contrôlé par le rapport signal sur bruit (SNR), fixé ici à 10 dB.
+
+\subsection{ La démodulation du signal FM bruité }
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/9.png}
+\caption{  la démodulation du signal FM bruité .}
+\label{fig:xplusk}
+\end{figure}
+
+
+\begin{itemize}
+    \item \textbf{Apparition de parasites :} Le signal démodulé $x_{2\_bruite}$ suit toujours la forme globale de la sinusoïde originale, mais il présente des ``tremblements'' ou des pics. Ce sont les résidus du bruit après démodulation.
+    \item \textbf{Résistance de la FM :} Pour un SNR de 20~dB, vous remarquerez que le signal reste très reconnaissable. C'est l'un des grands avantages de la modulation de fréquence : elle est beaucoup moins sensible aux variations d'amplitude causées par le bruit que la modulation AM.
+    \item \textbf{Le ``souffle'' :} En audio, ces fluctuations se traduiraient par un léger sifflement ou un souffle superposé à la musique ou à la voix.
+\end{itemize}
+
+\vspace{0.5cm}
+
+Le bruit affecte principalement l'amplitude du signal reçu. Comme l'information en FM est contenue uniquement dans les variations de fréquence, le démodulateur peut ignorer une partie des fluctuations d'amplitude (souvent à l'aide d'un circuit limiteur avant la démodulation).
+\subsection{ La valeur du SNR}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/10.png}
+\caption{Recherche du seuil de démodulation}
+\label{fig:xplusk}
+\end{figure}
+ 
+D'après les observations théoriques et les résultats obtenus sur Matlab :
+
+\begin{itemize}
+    \item \textbf{Entre 10~dB et 15~dB :} C'est généralement la zone où l'on situe le \textit{seuil de la FM}. Au-dessus de 12--15~dB, le signal est très propre.
+    \item \textbf{En dessous de 10~dB :} On remarque l'apparition de ``pics'' de bruit très raides (appelés \textit{clics}). La qualité se dégrade très brutalement.
+    \item \textbf{À 2~dB ou 3~dB :} Le signal n'est plus du tout correctement démodulé. La sinusoïde est méconnaissable et le bruit domine complètement l'information.
+\end{itemize}
+Les simulations montrent que la démodulation FM reste satisfaisante pour des valeurs de SNR supérieures à environ 10 dB. En dessous d’un SNR de l’ordre de 5 dB, le signal démodulé devient fortement dégradé et l’information n’est plus correctement restituée. Ce résultat met en évidence la limite de robustesse de la modulation FM en présence de bruit.
+
+
+Ce TP a permis d’étudier la modulation et la démodulation de fréquence (FM) sous MATLAB. L’influence de la déviation en fréquence sur l’indice de modulation et l’occupation spectrale a été analysée conformément à la règle de Carson. La démodulation montre une bonne restitution du signal pour des SNR élevés, mais se dégrade fortement en présence de bruit important ou d’erreur de fréquence.
+% =====================================================
+\chapter*{Conclusion générale}
+\addcontentsline{toc}{chapter}{Conclusion générale}
+% =====================================================
+Au terme de ces travaux pratiques consacrés à la modulation d’amplitude (AM) et à la modulation de fréquence (FM), il apparaît clairement que la modulation constitue un élément fondamental des systèmes de télécommunications. Elle permet d’adapter un signal d’information de basse fréquence à un canal de transmission en le transposant autour d’une porteuse de plus haute fréquence, assurant ainsi une transmission plus efficace et plus fiable.
+
+L’étude de la modulation AM a montré que l’information est portée par la variation de l’amplitude de la porteuse. Les tracés temporels et spectraux ont permis de visualiser le rôle de l’indice de modulation et de mettre en évidence l’importance de son choix pour éviter la sur-modulation et garantir une bonne restitution du signal après démodulation. La démodulation AM a confirmé que l’enveloppe du signal modulé permet de retrouver le signal d’origine lorsque les conditions sont correctement respectées.
+
+La modulation FM, quant à elle, repose sur la variation de la fréquence instantanée de la porteuse. Les résultats obtenus ont mis en évidence l’influence de l’excursion en fréquence et de l’indice de modulation sur la largeur de bande du signal modulé. La FM présente une meilleure résistance au bruit par rapport à l’AM, ce qui explique son utilisation dans les systèmes de radiodiffusion de haute qualité.
+
+Enfin, la comparaison des signaux modulés et démodulés, ainsi que l’étude des effets du bruit et des erreurs de synchronisation, ont permis de mieux comprendre les limites pratiques des systèmes de communication réels. Ces TP ont ainsi permis de consolider les notions théoriques vues en cours et de développer une approche expérimentale indispensable à l’ingénierie des télécommunications.
+
+\end{document}

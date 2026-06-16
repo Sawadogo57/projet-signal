@@ -1,0 +1,1331 @@
+\documentclass[12pt,a4paper]{report}
+
+% =========================
+% Packages
+% =========================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{tikz}
+\usepackage{siunitx}   % Pour les unités (W, Hz, dB)
+\usepackage{booktabs}  % Pour les beaux tableaux
+\usepackage{pgfplots} % Pour le tracé du spectre
+\pgfplotsset{compat=1.18}
+
+
+\geometry{margin=2.5cm}
+\onehalfspacing
+\usepackage{fancyhdr}
+\pagestyle{fancy} % Active le style personnalisé
+
+\fancyhf{} % Nettoie les en-têtes et pieds de page actuels
+
+% Configuration du pied de page
+\fancyfoot[L]{Correction des TD}    % Gauche
+\fancyfoot[C]{\thepage}             % Centre (numéro de page)
+\fancyfoot[R]{UFR/SEA }      % Droite
+
+\renewcommand{\footrulewidth}{0.4pt} % Ajoute une ligne de séparation
+% =========================
+\begin{document}
+% =========================
+
+% =====================================================
+% PAGE DE GARDE
+% =====================================================
+\begin{titlepage}
+  \centering
+  
+  % Logos
+  \begin{minipage}{0.25\textwidth}
+    \centering
+    \includegraphics[width=3cm]{logo_ujkz.jpeg}
+  \end{minipage}
+  
+  
+  \vspace{0.8cm}
+  
+  \textbf{\Large UNIVERSITÉ JOSEPH KI-ZERBO}\\
+  \vspace{0.2cm}
+  \textbf{Unité de Formation et de Recherche Sciences Exactes et Appliquées}\\
+  \vspace{0.2cm}
+  \textbf{Département Informatique - Master 1}\\
+  \vspace{0.2cm}
+  
+  \vspace{1cm}
+  
+  \fbox{
+    \begin{minipage}{0.9\textwidth}
+      \centering
+      \vspace{0.4cm}
+      \textbf{RAPPORT DE TRAVAUX DIRIGÉS DE TRAITEMENT DE SIGNAL}\\
+      \vspace{0.2cm}
+      \textbf{}
+    \end{minipage}
+  }
+  
+  \vspace{1.2cm}
+  
+ 
+  \textbf{Année académique : 2025 -- 2026}
+  
+  \vspace{0.8cm}
+  
+  \begin{minipage}{0.45\textwidth}
+    \raggedright
+    \textbf{Membres du groupe :}\\
+    SAWADOGO Abdoul Rahim\\
+    KISSOU René\\
+    
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.45\textwidth}
+    \raggedright
+    \textbf{Enseignant :}\\
+    Dr P. Justin KOURAOGO\\
+  \end{minipage}
+  \vfill
+  
+  \centering
+  \textbf{Ouagadougou, le 18 janvier 2026}
+  
+\end{titlepage}
+
+
+% =====================================================
+\tableofcontents
+\newpage
+% =====================================================
+
+% =====================================================
+
+% =====================================================
+%\tableofcontents
+\newpage
+\begin{center}
+\section*{TD - Exo 1}
+\end{center}
+
+On a l'expression du signal modulé :
+$s(t) = 100 \cos(3,77 \cdot 10^6 t) + 43,5 \cos(3,738 \cdot 10^6 t) + 43,5 \cos(3,802 \cdot 10^6 t)$
+
+\subsection*{a) La fréquence latérale supérieure}
+
+On sait que : $\omega = 2\pi f \implies f = \frac{\omega}{2\pi}$
+
+\medskip
+\textbf{AN :} 
+$f = \frac{3,802 \cdot 10^6}{2\pi}$
+
+\fbox{$f = 605,107 \text{ kHz}$}
+
+\subsection*{b) La fréquence modulante}
+
+On a : 
+$f_m = \frac{3,802 \cdot 10^6}{2\pi} - \frac{3,77 \cdot 10^6}{2\pi}$
+
+\fbox{$f_m = 5,092 \text{ kHz}$}
+
+\subsection*{c) Le taux de modulation}
+
+On a la relation :
+$\frac{m A_p}{2} = A_x \iff m = \frac{2 A_x}{A_p}$
+
+\medskip
+\textbf{AN :}
+$m = \frac{2 \times 43,5}{100}$
+
+\fbox{$m = 0,87$}
+
+\subsection*{d) La bande de fréquence d'émission}
+
+On a : 
+\fbox{$B = 2 f_m$}
+
+\medskip
+\textbf{AN :} 
+$B = 2 \times 5,092$
+
+\fbox{$B = 10,184 \text{ kHz}$}
+
+\subsection*{e) La puissance contenue dans la porteuse et dans chacune des bandes latérales}
+
+\subsubsection*{* Puissance contenue dans la porteuse}
+
+On a : 
+$P_t = P_p \left(1 + \frac{m^2}{2}\right) \implies \fbox{$P_p = \frac{P_t}{1 + \frac{m^2}{2}}$}$
+
+\medskip
+\textbf{AN :} 
+$P_p = \frac{38}{1 + \frac{(0,87)^2}{2}}$
+
+\fbox{$P_p = 27,56 \text{ W}$}
+
+\subsubsection*{* Puissance contenue dans chacune des bandes latérales}
+
+On a : 
+$P_t = P_p + 2 P_L \implies \fbox{$P_L = \frac{P_t - P_p}{2}$}$
+
+\medskip
+\textbf{AN :} 
+$P_L = \frac{38 - 27,56}{2}$
+
+\fbox{$P_L = 5,22 \text{ W}$}
+
+\subsection*{f) Le nouveau taux de modulation}
+
+On a : 
+$\frac{P_t - P_p}{2} = \frac{m'^2 P_p}{4} \implies \fbox{$m' = \sqrt{\frac{2(P_t - P_p)}{P_p}}$}$
+
+\medskip
+\textbf{AN :} 
+$m' = \sqrt{\frac{2(32 - 27,56)}{27,56}}$
+
+\fbox{$m' = 0,56$}
+
+\subsection*{g) Démodulation du signal de façon synchrone et cohérente}
+
+on a : 
+$\begin{cases} 
+P_r(t) = A_p \cos(2\pi(f_p + \Delta f)t + \Delta \varphi) \\
+S_{AM}(t) = A_p (1 + k x(t)) \cos(2\pi f_p t + \varphi) 
+\end{cases}$
+
+\medskip
+$S_{AM}(t) \times P_r(t) = A_p (1 + k x(t)) \cos(2\pi f_p t + \varphi) \times A_p \cos(2\pi f_p t + 2\pi \Delta f t + \Delta \varphi)$
+
+$= A_p^2 \left[ (1 + k x(t)) \cos(2\pi f_p t + \varphi) \times \cos(2\pi f_p t + 2\pi \Delta f t + \Delta \varphi) \right]$
+
+\medskip
+Or $\cos a \cos b = \frac{1}{2} [\cos(a+b) + \cos(a-b)]$
+
+\medskip
+$= \frac{A_p^2}{2} (1 + k x(t)) \left[ \cos(2\pi f_p t + \varphi + 2\pi f_p t + 2\pi \Delta f t + \Delta \varphi) + \cos(2\pi f_p t + \varphi - 2\pi f_p t - 2\pi \Delta f t - \Delta \varphi) \right]$
+
+$= \frac{A_p^2}{2} (1 + k x(t)) \left[ \cos(4\pi f_p t + \varphi + 2\pi \Delta f t + \Delta \varphi) + \cos(\varphi - 2\pi \Delta f t - \Delta \varphi) \right]$
+
+$= \frac{A_p^2}{2} (1 + k x(t)) \left[ \cos(2\pi (2f_p + \Delta f)t + \varphi + \Delta \varphi) + \cos(\varphi - \Delta \varphi - 2\pi \Delta f t) \right]$
+
+\medskip
+si $\Delta \varphi \approx 0$ et $\Delta f = 0$ d'où :
+
+$= \frac{A_p^2}{2} (1 + k x(t)) \left[ \cos(2\pi(2f_p)t) + \cos(\varphi) \right]$
+
+$= \left[ \frac{A_p^2}{2} + \frac{k A_p^2}{2} x(t) \right] \left[ \cos(4\pi f_p t) + \cos \varphi \right]$
+
+$= \frac{A_p^2}{2} \cos(2\pi(2f_p t)) + \frac{A_p^2}{2} \cos \varphi + \frac{k A_p^2}{2} x(t) \cos(2\pi(2f_p t)) + \frac{k A_p^2}{2} x(t) \cos \varphi$
+
+
+$S_{AM}(t) \times P_r(t) = \frac{A_p^2}{2} \cos \varphi + \frac{k A_p^2}{2} x(t) \cos \varphi$
+
+\medskip
+\fbox{$= \frac{A_p^2}{2} [ 1 + k x(t) ] \cos \varphi$} \quad ; \text{on utilise un filtre passe-bas.}
+
+    
+\begin{center}
+\section*{Exercice 2}
+\end{center}
+ \subsection*{1) L'équation mathématique temporelle du signal modulant}
+
+On a : 
+\fbox{$m(t) = 1 \cos(2\pi \cdot 440 t) + 2 \cos(2\pi \cdot 560 t) + 1 \cos(2\pi \cdot 680 t)$}
+
+
+\subsection*{2. Représenter par une figure le spectre du signal modulant}
+\begin{tikzpicture}
+    % Axes
+    \draw[->] (0,0) -- (8,0) node[right] {$f \text{ (Hz)}$};
+    \draw[->] (0,0) -- (0,3) node[above] {Amplitude};
+    
+    % Graduation fréquences
+    \draw (4.4,0.1) -- (4.4,-0.1) node[below] {440};
+    \draw (5.6,0.1) -- (5.6,-0.1) node[below] {560};
+    \draw (6.8,0.1) -- (6.8,-0.1) node[below] {680};
+    
+    % Les raies
+    \draw[blue, thick, ->] (4.4,0) -- (4.4,1) node[above] {1};
+    \draw[blue, thick, ->] (5.6,0) -- (5.6,2) node[above] {2};
+    \draw[blue, thick, ->] (6.8,0) -- (6.8,1) node[above] {1};
+\end{tikzpicture}
+
+\subsection*{3) La fréquence porteuse adaptée à l'antenne}
+
+On a les relations suivantes :
+\[
+\begin{cases} 
+d = \dfrac{\lambda}{4} \implies \lambda = 4d \\
+f = \dfrac{c}{\lambda}
+\end{cases}
+\]
+$\implies$ \fbox{$f = \frac{c}{4d}$}
+
+\medskip
+\textbf{AN :} $f = \frac{3 \cdot 10^8}{4 \times 0,3}$
+
+\fbox{$f = 250 \text{ MHz}$}
+
+\subsection*{4) L'équation mathématique temporelle du signal modulé}
+
+On définit la porteuse par : $v(t) = V_p \cos(2\pi f_p t)$.
+
+Le signal modulé s'écrit :
+$s(t) = v(t) + k V_p m(t) \cos(2\pi f_p t)$
+$s(t) = V_p \cos(2\pi f_p t) + k V_p m(t) \cos(2\pi f_p t)$
+$s(t) = V_p (1 + k m(t)) \cos(2\pi f_p t)$
+
+\medskip
+Pour $k = 1$, on a :
+\fbox{$s(t) = V_p (1 + m(t)) \cos(2\pi f_p t)$}
+
+\subsubsection*{* L'expression développée de $s(t)$}
+
+On a $s(t) = V_p (1 + k m(t)) \cos(2\pi f_p t)$ et :
+$m(t) = 1 \cos(2\pi \cdot 440 t) + 2 \cos(2\pi \cdot 560 t) + 1 \cos(2\pi \cdot 680 t)$
+
+\medskip
+En remplaçant $m(t)$ (pour $k=1$) :
+\fbox{$s(t) = V_p \left[ 1 + \cos(2\pi \cdot 440 t) + 2 \cos(2\pi \cdot 560 t) + \cos(2\pi \cdot 680 t) \right] \cos(2\pi f_p t)$}
+
+\medskip
+En développant l'expression :
+$s(t) = V_p \cos(2\pi f_p t) + V_p \cos(2\pi \cdot 440 t) \cos(2\pi f_p t) + 2 V_p \cos(2\pi \cdot 560 t) \cos(2\pi f_p t) + \dots$
+$\dots + V_p \cos(2\pi \cdot 680 t) \cos(2\pi f_p t)$
+
+\medskip
+Or, en utilisant la relation $\cos a \cos b = \frac{1}{2} [\cos(a+b) + \cos(a-b)]$ :
+
+\begin{itemize}
+    \item $X_0(t) = V_p \cos(2\pi f_p t)$
+    \item $X_1(t) = V_p \cos(2\pi \cdot 440 t) \cos(2\pi f_p t)$
+    \item $X_2(t) = 2 V_p \cos(2\pi \cdot 560 t) \cos(2\pi f_p t)$
+    \item $X_3(t) = V_p \cos(2\pi \cdot 680 t) \cos(2\pi f_p t)$
+\end{itemize}
+
+Le signal modulé est $s(t) = X_0(t) + X_1(t) + X_2(t) + X_3(t)$. On a donc :
+\begin{itemize}
+    \item $X_1(t) = \frac{V_p}{2} [\cos(2\pi(f_p + 440)t) + \cos(2\pi(f_p - 440)t)]$
+    \item $X_2(t) = V_p [\cos(2\pi(f_p + 560)t) + \cos(2\pi(f_p - 560)t)]$
+    \item $X_3(t) = \frac{V_p}{2} [\cos(2\pi(f_p + 680)t) + \cos(2\pi(f_p - 680)t)]$
+\end{itemize}
+
+\subsection*{5) Tracé du spectre du signal modulé}
+
+D'après la question 4, le signal possède les composantes fréquentielles suivantes : $f_p$, $f_p \pm 440$, $f_p \pm 560$, et $f_p \pm 680$.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines = middle,
+    xlabel = {$f$},
+    ylabel = {$TF(s(t))$},
+    ymin = 0, ymax = 1.2,
+    xmin = 1, xmax = 11, % Ajusté pour ne pas coller au bord
+    xtick = {2, 3.2, 4.4, 5.6, 6.8, 8, 9.2},
+    xticklabels = {$f_p-680$, $f_p-560$, $f_p-440$, $f_p$, $f_p+440$, $f_p+560$, $f_p+680$},
+    % SOLUTION ICI :
+    xticklabel style={rotate=45, anchor=north east, font=\small}, 
+    ytick = {0.5, 1},
+    yticklabels = {$\frac{V_p}{2}$, $V_p$},
+    every axis x label/.style={at={(current axis.right of origin)},anchor=north west},
+    every axis y label/.style={at={(current axis.above origin)},anchor=south east},
+    width=12cm, height=8cm,
+    clip=false % Permet aux étiquettes inclinées de dépasser du cadre si besoin
+]
+% Porteuse
+\draw[->, ultra thick, blue] (axis cs:5.6,0) -- (axis cs:5.6,1);
+% Bandes latérales 560
+\draw[->, thick, red] (axis cs:3.2,0) -- (axis cs:3.2,1);
+\draw[->, thick, red] (axis cs:8,0) -- (axis cs:8,1);
+% Bandes latérales 440 et 680
+\draw[->, thick, red] (axis cs:4.4,0) -- (axis cs:4.4,0.5);
+\draw[->, thick, red] (axis cs:6.8,0) -- (axis cs:6.8,0.5);
+\draw[->, thick, red] (axis cs:2,0) -- (axis cs:2,0.5);
+\draw[->, thick, red] (axis cs:9.2,0) -- (axis cs:9.2,0.5);
+
+\node[above, blue] at (axis cs:5.6,1) {$V_p$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+    
+     \subsection*{6) La puissance en watt du signal}
+
+On a l'expression de la puissance totale $P_s$ :
+\[ P_s = \frac{V_p^2}{2R} + 2 \times \frac{(1)^2}{2} + 4 \times \frac{(1/2)^2}{2} \]
+
+\medskip
+$P_s = \frac{9}{2} + 1 + \frac{1}{2}$
+
+\medskip
+\fbox{$P_s = 6 \text{ W}$}
+
+\subsection*{7) La puissance en dB et en dBm}
+
+\subsubsection*{* En dB}
+on a : $P_{dB} = 10 \log_{10}(P_{(W)})$ \\
+$P_{dB} = 10 \log_{10}(6)$
+
+\medskip
+\fbox{$P_{dB} \approx 7,78 \text{ dB}$}
+
+\subsubsection*{* En dBm}
+on a : $P_{dBm} = 10 \log_{10}\left(\frac{P}{1 \text{ mW}}\right)$ \\
+$P_{dBm} = 10 \log_{10}\left(\frac{6}{10^{-3}}\right)$
+
+\medskip
+\fbox{$P_{dBm} \approx 37,78 \text{ dBm}$}
+
+\subsection*{8) Démoulation du signal de façon cohérente et synchrone}
+
+\subsubsection*{* le nouveau signal modulé}
+on a : $fc_1 = 500 \text{ Hz}$ et $fc_2 = 600 \text{ Hz}$
+
+
+\medskip
+Seule la fréquence $f_2 = 560 \text{ Hz}$ passe à travers ce filtre. On obtient donc :
+
+\medskip
+\fbox{$m(t) = 2 \cos(2\pi \cdot 560 t)$}
+
+\medskip
+Ainsi, le signal final s'écrit : \\
+\fbox{$s(t) = V_p \left[ 1 + 2 \cos(2\pi \cdot 560 t) \right] \cos(2\pi f_p t)$}
+le nouveau signal modulé est $s(t) = [V_p + x(t)] \cos(2\pi f_p t)$
+
+\subsection*{* Demodulation synchrone et parfaite}
+Elle consiste à multiplier le signal reçu $s(t)$ par la porteuse de reception $p_r(t)$. \\
+Pour que la demodulation soit coherente, on doit avoir une synchronisation parfaite soit $\Delta f = 0$ et $\Delta \phi = 0$. Le signal de reference devient alors $p_r(t) = A_p \cos(2\pi f_p t)$. \\
+Soit $y(t) = s(t) \cdot p_r(t)$
+
+$y(t) = ([V_p + x(t)] \cos(2\pi f_p t)) \cdot \cos(2\pi f_p t)$ \\
+$y(t) = A_p [V_p + x(t)] \cos^2(2\pi f_p t)$ \\
+Or $\cos^2 a = \frac{1}{2}(1 + \cos 2a)$
+
+$y(t) = A_p [V_p + x(t)] \cdot \frac{1}{2}(1 + \cos(4\pi f_p t))$ \\
+$y(t) = \frac{A_p}{2} [V_p + x(t)] (1 + \cos(4\pi f_p t))$ \\
+$y(t) = \frac{A_p}{2} [V_p + x(t)] + \frac{A_p}{2} (V_p \cos(4\pi f_p t) + x(t) \cos(4\pi f_p t))$ \\
+$y(t) = \frac{A_p}{2} [V_p + x(t) + V_p \cos(4\pi f_p t) + x(t) \cos(4\pi f_p t)]$
+
+$y(t)$ contient une partie basse frequence et une partie haute frequence.
+$\begin{cases} 
+\text{basse fréquence : } \frac{A_p}{2} [V_p + x(t)] \\ 
+\text{haute fréquence : } \frac{A_p}{2} [V_p \cos(4\pi f_p t) + x(t) \cos(4\pi f_p t)] 
+\end{cases}$
+
+Pour récupérer l'information, il faut supprimer les hautes fréquences, donc : \\
+$y(t) = \frac{A_p}{2} [V_p + x(t)]$, en utilisant un condensateur de liaison, la composante continue sera supprimée aussi, et : \\
+$y(t) = \frac{A_p}{2} x(t)$
+
+$y(t) = \frac{A_p}{2} x(t)$ \quad or $x(t) = 2 \cos(2\pi \cdot 560 t)$
+\begin{center}
+\fbox{$y(t) = A_p \cos(2\pi \cdot 560 t)$}
+\end{center}
+
+Le filtre utilisé est un filtre passe-bas pour la récupération du signal d'origine.
+    \section*{Exercice 3}
+    On a : $x(t) = A_x \cos(2\pi f_x t)$ ; $p(t) = A_p \cos(2\pi f_p t + \varphi(t))$
+
+\subsection*{1) L'expression du signal de sortie du modulateur FM, $s(t)$}
+
+On a : $s(t) = A_p \cos(\theta(t))$
+
+Or $\theta = 2\pi f_p t + 2\pi k_{FM} \int_{0}^{t} A(u) \, du$
+
+$\theta = 2\pi f_p t + \frac{k_{FM} A_x}{f_x} \sin(2\pi f_x t)$ , posons $\beta = \frac{k_{FM} A_x}{f_x}$
+
+$\theta = 2\pi f_p t + \beta \sin(2\pi f_x t)$
+
+d'où \fbox{$s(t) = A_p \cos(2\pi f_p t + \beta \sin(2\pi f_x t))$}
+
+\subsection*{2) L'excursion en fréquence $\Delta f$}
+
+On a : \fbox{$\Delta f = k_{FM} A_x$} ; AN : $\Delta f = 1000 \times 2$ ; \fbox{$\Delta f = 2000 \text{ Hz}$}
+
+\subsection*{3) L'indice de modulation}
+
+$m = \frac{k_F A_x}{f_x} = \frac{\Delta f}{f_x} = \frac{2000}{2000}$
+
+\fbox{$m = 1$}
+
+\subsection*{4) La bande occupée par le signal modulé}
+
+$B = 2(\Delta f + f_x)$ ; AN : $B = 2(2000 + 2000)$
+
+\fbox{$B = 8000 \text{ Hz}$}
+\subsection*{5) le nouvel indice de modulation}
+
+Si $\begin{cases} f_x' = 2 f_x \\ A_x' = \frac{1}{3} A_x \end{cases} \implies \begin{cases} f_x' = 4 \text{ KHz} \\ A_x' = \frac{2}{3} \text{ V} \end{cases}$
+
+\medskip
+On a : $\Delta f' = k_F A_x' \implies \Delta f' = \frac{2000}{3} \approx 666,67 \text{ Hz}$
+
+\medskip
+L'indice de modulation $m'$ est : 
+\fbox{$m' = \frac{\Delta f'}{f_x'}$}
+
+\medskip
+AN : $m' = \frac{666,67}{4000} \implies$ \fbox{$m' \approx 0,167$}
+
+\subsection*{6) La démodulation du signal si $\beta \ll 1$}
+
+On a : $s(t) = A_p \cos(2\pi f_p t + \beta \sin(2\pi f_x t))$
+
+\medskip
+En utilisant le développement $\cos(a+b) = \cos a \cos b - \sin a \sin b$ :
+\[ s(t) = A_p \left[ \cos(2\pi f_p t) \cos(\beta \sin(2\pi f_x t)) - \sin(2\pi f_p t) \sin(\beta \sin(2\pi f_x t)) \right] \]
+
+\medskip
+Pour $\beta \ll 1$, on utilise les approximations suivantes :
+\begin{itemize}
+    \item $\cos(\beta \sin(2\pi f_x t)) \approx 1$
+    \item $\sin(\beta \sin(2\pi f_x t)) \approx \beta \sin(2\pi f_x t)$
+\end{itemize}
+
+\medskip
+D'où l'expression simplifiée du signal modulé :
+\fbox{$s(t) \approx A_p \left[ \cos(2\pi f_p t) - \beta \sin(2\pi f_p t) \sin(2\pi f_x t) \right]$}
+\subsubsection*{Détection par discriminateur de fréquence}
+
+En utilisant un discriminateur de fréquence suivi d'une détection d'enveloppe :
+
+$\frac{ds(t)}{dt} = -A_p \cdot \frac{d\theta(t)}{dt} \sin(\theta(t)) \quad \text{avec } \theta(t) = 2\pi f_p t + \beta \sin(2\pi f_x t)$
+
+$\frac{d\theta(t)}{dt} = 2\pi f_p + 2\pi \beta f_x \cos(2\pi f_x t)$ \quad or $\beta = \frac{\Delta f}{f_x} \implies \Delta f = \beta f_x$
+
+Donc :
+$\frac{d\theta(t)}{dt} = 2\pi f_p + 2\pi \Delta f \cos(2\pi f_x t)$
+
+En remplaçant dans l'expression de la dérivée :
+$\frac{ds(t)}{dt} = -A_p [2\pi f_p + 2\pi \Delta f \cos(2\pi f_x t)] \cdot \sin(2\pi f_p t + \beta \sin(2\pi f_x t))$
+
+Le terme $[2\pi f_p + 2\pi \Delta f \cos(2\pi f_x t)]$ représente l'enveloppe. Elle reste positive car $f_p \gg \Delta f$. \\
+Le détecteur d'enveloppe (diode + condensateur) permet d'extraire l'enveloppe. Soit $E(t)$ le signal extrait :
+
+$E(t) = A_p (2\pi f_p + 2\pi \Delta f \cos(2\pi f_x t))$
+
+À la sortie, on élimine la composante continue par le condensateur de liaison, donc :
+$E(t) = 2\pi A_p \Delta f \cos(2\pi f_x t)$
+
+C'est une démodulation \textbf{non-cohérente} car elle ne nécessite pas de générer une porteuse synchronisée.
+    \section*{Problème 1 : Modulation AM et FM  }
+    
+
+1. On utilise la relation : $\lambda = \frac{V}{f}$.
+
+On a : $c = \lambda f$ avec $c = 3 \cdot 10^8 \text{ m/s}$
+
+\medskip
+$\lambda_{max} = 2000 \implies f_{min} = \frac{c}{\lambda_{max}} \quad ; \quad f_{min} = \frac{3 \cdot 10^8}{2000} \quad ; \quad$ \fbox{$f_{min} = 150 \text{ KHz}$}
+
+\medskip
+$\lambda_{min} = 1052 \text{ m} \implies f_{max} = \frac{c}{\lambda_{min}}$ 
+\quad ; \quad 
+$f_{max} = \frac{3 \cdot 10^8}{1052} \approx 285171 \text{ Hz}$ 
+\quad ; \quad 
+\fbox{$f_{max} = 285,171 \text{ kHz}$}
+
+\medskip
+$f_{max} = 108 \text{ MHz} \implies \lambda_{min} = \frac{c}{f_{max}} \quad ; \quad \lambda_{min} = \frac{3 \cdot 10^8}{108 \cdot 10^6} \quad ; \quad$ \fbox{$\lambda_{min} = 2,78 \text{ m}$}
+
+\medskip
+$f_{min} = 87,5 \text{ MHz} \implies \lambda_{max} = \frac{c}{f_{min}} \quad ; \quad \lambda_{max} = \frac{3 \cdot 10^8}{87,5 \cdot 10^6} \quad ; \quad$ \fbox{$\lambda_{max} = 3,43 \text{ m}$}
+\begin{center}
+\begin{tabular}{|c|l|l|}
+\hline
+& \textbf{Fréquence} & \textbf{Longueur d'onde} \\ \hline
+\textbf{GO} & De \num{150} kHz à \num{285,171} kHz & De \num{1052} m à \num{2000} m \\ \hline
+\textbf{FM} & De \num{87,5} MHz à \num{108} MHz & De \num{2,78} m à \num{3,43} m \\ \hline
+\end{tabular}
+\end{center}
+
+2. La largeur de bande est $\Delta f = 285 - 150 = 135$ kHz. \\
+Le nombre maximum d'émetteurs est : $n_{\max} = \frac{135}{9} = 15$.
+
+
+\subsection*{3) Fonctions porteuses de l'information}
+
+On a : $s(t) = X(t) \cos(\theta(t))$
+
+\begin{itemize}
+    \item a) La fonction qui contient le signal modulant en \textbf{modulation d'amplitude} est la fonction \fbox{$X(t)$}.
+    \item b) La fonction qui contient le signal modulant en \textbf{modulation de fréquence} est la fonction \fbox{$\theta(t)$}.
+\end{itemize}
+
+\subsection*{4) Nature des signaux}
+
+\begin{itemize}
+    \item a- La nature de chaque figure :
+    \begin{itemize}
+        \item \textbf{Figure 1 :} Modulation d'amplitude (AM)
+    \end{itemize}
+\end{itemize}
+\noindent \textbf{Figure :} modulation de fréquence (FM).
+
+\subsection*{b) Tracé de l'allure du signal modulant}
+
+% Note: Cette section correspond aux graphiques m(t) et du signal carré 
+% dessinés manuellement dans l'original.
+
+\subsection*{5/a. Les fréquences des 3 fonctions sinusoïdales}
+
+On a : 
+$\begin{cases} 
+m(t) = \cos(2\pi f t) \\ 
+p(t) = A_p \cos(2\pi F t) 
+\end{cases}$
+
+\medskip
+$s(t) = p(t) + k A_p m(t) \cos(2\pi F t)$ \\
+$= A_p \cos(2\pi F t) + k A_p m(t) \cos(2\pi F t)$ \\
+$= A_p [1 + k m(t)] \cos(2\pi F t)$
+
+\medskip
+$= A_p [1 + k \cos(2\pi f t)] \cos(2\pi F t)$
+
+\medskip
+Or $\cos a \cos b = \frac{1}{2} [\cos(a+b) + \cos(a-b)]$
+
+\medskip
+$s(t) = A_p \cos(2\pi F t) + \frac{k A_p}{2} [\cos(2\pi(F-f)t) + \cos(2\pi(F+f)t)]$
+
+\medskip
+\fbox{$s(t) = A_p \cos(2\pi F t) + \frac{k A_p}{2} \cos(2\pi(F+f)t) + \frac{k A_p}{2} \cos(2\pi(F-f)t)$}
+
+\subsection*{b) choix du couple ($f, F$)}
+
+$F$ doit être supérieure à $f$, donc le seul couple possible est : \\
+\fbox{$(440, 180000)$}
+
+\subsection*{c) les fréquences qui figurent dans le signal modulé}
+
+On a : 
+\[
+\begin{cases} 
+f_p = 180\,000 \text{ Hz} \\ 
+F - f = 179\,560 \text{ Hz} \\ 
+F + f = 180\,440 \text{ Hz} 
+\end{cases}
+\]
+
+\subsection*{6/a. le nom du composant $[x]$ et son rôle}
+
+\begin{itemize}
+    \item \textbf{Nom :} un multiplicateur.
+    \item \textbf{Son rôle :} son rôle est de réaliser la modulation de la porteuse par le signal modulant.
+\end{itemize}
+
+\subsection*{b) L'expression de $s(t) = K \cdot u_2(t) \cdot [U_0 + u_1(t)]$}
+
+\subsection*{c) la période du signal modulant}
+
+\[
+T = 5 \times 500 \quad ; \quad T = 2500\,\mu\text{s}
+\]
+
+\fbox{$T = 2,5 \cdot 10^{-3} \text{ s}$}
+
+
+\subsection*{* calcule de la fréquence}
+
+$f = \frac{1}{T} \quad ; \quad f = \frac{1}{2,5 \cdot 10^{-3}}$ \\
+\fbox{$f = 400 \text{ Hz}$}
+
+\subsection*{d) L'amplitude $U_1$ du signal modulant et la tension de décalage $U_0$}
+
+\begin{itemize}
+    \item \textbf{L'amplitude du signal modulant $U_1$ :} \\
+    \fbox{$U_1 = 2 \text{ V}$}
+    
+    \item \textbf{La tension de décalage $U_0$ :} \\
+    \fbox{$U_0 = 4 \text{ V}$}
+\end{itemize}
+
+\subsection*{2) La valeur maximale $U_M$ et minimale $U_m$}
+
+\begin{itemize}
+    \item \textbf{Valeur maximale $U_M$ :} \\
+    $U_M = 3 \times 2 \implies$ \fbox{$U_M = 6 \text{ V}$}
+    
+    \item \textbf{Valeur minimale $U_m$ :} \\
+    \fbox{$U_m = 2 \text{ V}$}
+\end{itemize}
+
+\subsection*{f) Montrons que $s(t) = A[1 + m \cos(2\pi f t)] \cos(2\pi F t)$}
+
+\begin{itemize}
+    \item $u_1(t)$ est une tension sinusoïdale de fréquence $f$, soit : \\
+    $u_1(t) = U_1 \cos(2\pi f t)$
+    
+    \item $u_2(t)$ est une tension sinusoïdale de fréquence $F$, soit : \\
+    $u_2(t) = U_2 \cos(2\pi F t)$
+\end{itemize}
+
+On a $s(t) = k \cdot u_2(t) [U_0 + u_1(t)]$ : \\
+$s(t) = k U_2 \cos(2\pi F t) \cdot [U_0 + u_1(t)]$ \\
+$s(t) = k U_2 [U_0 + u_1(t)] \cos(2\pi F t)$
+
+\medskip
+Posons $U(t) = k U_2 [U_0 + u_1(t)]$ : \\
+$U(t) = k U_2 [U_0 + U_1 \cos(2\pi f t)]$ \\
+$U(t) = k U_2 U_0 + k U_2 U_1 \cos(2\pi f t)$ \\
+$U(t) = k U_2 U_0 \left[ 1 + \frac{U_1}{U_0} \cos(2\pi f t) \right]$
+
+Posons $A = k U_2 U_0$ et $m = \frac{U_1}{U_0}$
+
+\medskip
+$U(t) = A [1 + m \cos(2\pi f t)]$
+
+\medskip
+Donc \fbox{$s(t) = A [1 + m \cos(2\pi f t)] \cos(2\pi F t)$}
+
+\subsection*{g) $m$ représente l'indice de modulation}
+
+\subsubsection*{* Expression de $m$}
+
+On a :
+$\begin{cases} 
+U_M = A(1 + m) \\ 
+U_m = A(1 - m) 
+\end{cases}$
+
+\medskip
+$\frac{U_M}{U_m} = \frac{1 + m}{1 - m} \implies U_M(1 - m) = U_m(1 + m)$
+
+\medskip
+D'où l'expression générale :
+\fbox{$m = \frac{U_M - U_m}{U_M + U_m}$}
+
+\medskip
+AN : $m = \frac{6 - 2}{6 + 2}$
+
+\medskip
+\fbox{$m = 0,5$}
+
+
+ \section*{Problème 2 : Modulation AM et FM  }
+ On a :
+\begin{itemize}
+    \item $m(t) = A_m \cos(2\pi f_m t)$
+    \item $p(t) = A_p \cos(2\pi f_p t + \phi(t))$
+    \item $s(t) = A_p \cos(\theta(t))$
+\end{itemize}
+
+\subsection*{1) Expression de $\theta(t)$}
+On a : 
+\[ \theta(t) = 2\pi f_p t + 2\pi k \int_{0}^{t} m(u) \, du \]
+
+L'intégrale du message est :
+\[ \int_{0}^{t} m(u) \, du = \frac{A_m}{2\pi f_m} \sin(2\pi f_m t) \]
+
+Donc :
+\begin{equation}
+    \theta(t) = 2\pi f_p t + \frac{k A_m}{f_m} \sin(2\pi f_m t)
+\end{equation}
+
+\subsection*{2) Montrons que $s(t) = A_p [\cos(2\pi f_p t)\cos(\beta \sin(2\pi f_m t)) - \sin(2\pi f_p t)\sin(\beta \sin(2\pi f_m t))]$}
+
+On a :
+\begin{itemize}
+    \item $\theta = 2\pi f_p t + \frac{k A_m}{f_m} \sin(2\pi f_m t)$
+    \item $s(t) = A_p \cos(\theta(t))$
+\end{itemize}
+
+Posons $\beta = \frac{k A_m}{f_m}$ :
+\[ s(t) = A_p \cos(2\pi f_p t + \beta \sin(2\pi f_m t)) \]
+
+Or $\cos(a+b) = \cos a \cos b - \sin a \sin b$. En appliquant cette identité, on obtient :
+\begin{equation}
+    s(t) = A_p \left[ \cos(2\pi f_p t) \cos(\beta \sin(2\pi f_m t)) - \sin(2\pi f_p t) \sin(\beta \sin(2\pi f_m t)) \right]
+\end{equation}
+
+\subsection*{3) La puissance en dB et en dBm}
+
+La puissance $P_s$ est :
+\[ P_s = \frac{A_p^2}{2R} \quad ; \quad P_s = \frac{1^2}{2 \times 5} \]
+\[ P_s = 0,1 \text{ W} \]
+
+\paragraph{* En dB}
+\[ P_{dB} = 10 \log(P_s) \]
+% Suite de la question 3
+\begin{itemize}
+    \item[] $P_{dB} = 10 \log_{10}(0,1)$
+\end{itemize}
+\begin{equation}
+    P_{dB} = -10 \text{ dB}
+\end{equation}
+
+\paragraph{* En dBm}
+\[ P_{dBm} = 10 \log_{10}\left(\frac{P_s}{1 \text{ mW}}\right) \]
+\[ P_{dBm} = 10 \log_{10}\left(\frac{0,1}{10^{-3}}\right) \]
+\begin{equation}
+    P_{dBm} = 20 \text{ dBm}
+\end{equation}
+
+\subsection*{4) La largeur du canal pour transmettre le signal $s(t)$}
+\[ B = (\Delta f + f_m) \cdot 2 \quad \text{or} \quad \Delta f = \beta f_m \]
+\[ B = (\beta + 1) \cdot 2 f_m \]
+
+AN : $2 \cdot (0,1 + 1) \cdot 10 = B$
+\begin{equation}
+    B = 22 \text{ Hz}
+\end{equation}
+
+\subsection*{5) L'approximation de $s(t)$ lorsque $\beta \ll 1$}
+Lorsque $\beta \ll 1$, on a :
+\[ 
+\begin{cases} 
+\cos(\beta \sin(2\pi f_m t)) \approx 1 \\
+\sin(\beta \sin(2\pi f_m t)) \approx \beta \sin(2\pi f_m t)
+\end{cases}
+\]
+
+D'où :
+\begin{equation}
+    s(t) \approx A_p \left[ \cos(2\pi f_p t) - \beta \sin(2\pi f_p t) \sin(2\pi f_m t) \right]
+\end{equation}
+\subsection*{5) L'approximation de $s(t)$ lorsque $\beta \ll 1$}
+Lorsque $\beta \ll 1$, on a :
+\[ 
+\begin{cases} 
+\cos(\beta \sin(2\pi f_m t)) \approx 1 \\
+\sin(\beta \sin(2\pi f_m t)) \approx \beta \sin(2\pi f_m t)
+\end{cases}
+\]
+
+D'où :
+\begin{equation}
+    s(t) \approx A_p \left[ \cos(2\pi f_p t) - \beta \sin(2\pi f_p t) \sin(2\pi f_m t) \right]
+\end{equation}
+
+\paragraph{* Les différentes composantes fréquentielles}
+En utilisant l'identité $2\sin(A)\sin(B) = \cos(A-B) - \cos(A+B)$ :
+\[ s(t) \approx A_p \cos(2\pi f_p t) - \frac{\beta A_p}{2} \left[ \cos(2\pi (f_p - f_m) t) - \cos(2\pi (f_p + f_m) t) \right] \]
+\[ s(t) \approx A_p \cos(2\pi f_p t) - \frac{\beta A_p}{2} \cos(2\pi (f_p - f_m) t) + \frac{\beta A_p}{2} \cos(2\pi (f_p + f_m) t) \]
+
+Les fréquences présentes sont : $\{f_p - f_m, f_p, f_p + f_m\}$.
+
+\subsection*{6) Tracé du spectre de $s(t)$}
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, scale=1.2]
+    % Axes
+    \draw[->] (-1,0) -- (5,0) node[right] {$f$};
+    \draw[->] (0,-0.5) -- (0,3.5) node[above] {$S(f)$};
+    
+    % Raie centrale (Porteuse)
+    \draw[->, ultra thick, blue] (2.5,0) -- (2.5,3) node[above] {$A_p$};
+    \draw[dashed, gray] (0,3) node[left, black] {$A_p$} -- (2.5,3);
+    \node[below] at (2.5,0) {$f_p$};
+    
+    % Raie latérale gauche
+    \draw[->, thick, red] (1.5,0) -- (1.5,1.5);
+    \node[below] at (1.5,0) {$f_p - f_m$};
+    
+    % Raie latérale droite
+    \draw[->, thick, red] (3.5,0) -- (3.5,1.5);
+    \node[below] at (3.5,0) {$f_p + f_m$};
+    
+    % Correction de la ligne pointillée (suppression du 'z')
+    \draw[dashed, gray] (0,1.5) node[left, black] {$\frac{\beta A_p}{2}$} -- (3.5,1.5);
+\end{tikzpicture}
+\end{center}
+
+\subsection*{7) La remarque lorsque $\beta \ll 1$}
+Le spectre est identique à celui d'une modulation d'amplitude double bande avec porteuse (AM), mais il y a une opposition de phase entre la raie supérieure et la raie inférieure (indiquée par le signe dans le développement temporel).
+
+\section*{II/ Wide band FM}
+
+\subsection*{1) Décomposons $s(t)$ en fonction des différentes valeurs de $\beta$}
+\[ s(t) = A_p \sum_{n=-\infty}^{+\infty} J_n(\beta) \cos(2\pi (f_p + n f_m) t) \]
+
+Développement :
+\begin{align*}
+s(t) = A & [ J_0(\beta) \cos(\omega_p t) \\
+& + J_1(\beta) \cos(\omega_p + \omega_m)t + J_{-1}(\beta) \cos(\omega_p - \omega_m)t \\
+& + J_2(\beta) \cos(\omega_p + 2\omega_m)t + J_{-2}(\beta) \cos(\omega_p - 2\omega_m)t \\
+& + J_3(\beta) \cos(\omega_p + 3\omega_m)t + J_{-3}(\beta) \cos(\omega_p - 3\omega_m)t \\
+& + J_4(\beta) \cos(\omega_p + 4\omega_m)t + J_{-4}(\beta) \cos(\omega_p - 4\omega_m)t + \dots ]
+\end{align*}
+
+\paragraph{* Les différentes composantes de ce signal}
+On a : $\{ f_p, f_p \pm f_m, f_p \pm 2f_m, f_p \pm 3f_m, f_p \pm 4f_m, f_p \pm 5f_m, f_p \pm 6f_m \, f_p \pm 7f_m \}$.
+
+\subsection*{2) Le nombre de termes à conserver}
+Le nombre de termes à conserver est de 7.
+
+\subsection*{3) Tracé du spectre du signal modulé (Large bande)}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines = middle,
+    xlabel = {$f$},
+    ylabel = {$A$},
+    ymin = -0.4, ymax = 1.2, % J_n peut être négatif, on prend la valeur absolue pour l'amplitude physique
+    xmin = 0, xmax = 16,
+    xtick = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15},
+    xticklabels = {
+        $f_p-7f_m$, $f_p-6f_m$, $f_p-5f_m$, $f_p-4f_m$, $f_p-3f_m$, $f_p-2f_m$, $f_p-f_m$, 
+        $f_p$, 
+        $f_p+f_m$, $f_p+2f_m$, $f_p+3f_m$, $f_p+4f_m$, $f_p+5f_m$, $f_p+6f_m$, $f_p+7f_m$
+    },
+    xticklabel style={rotate=90, anchor=east, font=\tiny},
+    ytick = {1},
+    yticklabels = {$V_p$},
+    width=14cm, height=8cm,
+    every axis x label/.style={at={(current axis.right of origin)},anchor=north west},
+]
+
+% Valeurs approchées de |Jn(5)| pour l'exemple
+% J0= -0.17, J1= -0.32, J2= 0.04, J3= 0.36, J4= 0.39, J5= 0.26, J6= 0.13, J7= 0.05
+\draw[->, ultra thick, blue] (axis cs:8,0) -- (axis cs:8,0.17); % Porteuse |J0|
+
+% Bandes latérales (Valeurs absolues des fonctions de Bessel)
+\draw[->, thick, red] (axis cs:9,0)  -- (axis cs:9,0.32);  \draw[->, thick, red] (axis cs:7,0)  -- (axis cs:7,0.32);  % J1
+\draw[->, thick, red] (axis cs:10,0) -- (axis cs:10,0.04); \draw[->, thick, red] (axis cs:6,0)  -- (axis cs:6,0.04); % J2
+\draw[->, thick, red] (axis cs:11,0) -- (axis cs:11,0.36); \draw[->, thick, red] (axis cs:5,0)  -- (axis cs:5,0.36); % J3
+\draw[->, thick, red] (axis cs:12,0) -- (axis cs:12,0.39); \draw[->, thick, red] (axis cs:4,0)  -- (axis cs:4,0.39); % J4
+\draw[->, thick, red] (axis cs:13,0) -- (axis cs:13,0.26); \draw[->, thick, red] (axis cs:3,0)  -- (axis cs:3,0.26); % J5
+\draw[->, thick, red] (axis cs:14,0) -- (axis cs:14,0.13); \draw[->, thick, red] (axis cs:2,0)  -- (axis cs:2,0.13); % J6
+\draw[->, thick, red] (axis cs:15,0) -- (axis cs:15,0.05); \draw[->, thick, red] (axis cs:1,0)  -- (axis cs:1,0.05); % J7
+
+\node[above, blue] at (axis cs:8,0.17) {$J_0(\beta)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\subsection*{4) Largeur du canal occupée}
+
+La largeur du canal est définie par l'écart entre la raie la plus haute et la raie la plus basse conservée :
+\[ B = 2 \cdot n_{max} \cdot f_m \]
+
+Avec $n_{max} = 7$ et $f_m = 10 \text{ kHz}$ :
+\[ B = 2 \cdot 7 \cdot 10 = 140 \text{ kHz} \]
+\subsection*{5) Bande théorique}
+
+La règle de Carson donne une approximation théorique de la bande passante nécessaire :
+\[ B_{Carson} = 2(\Delta f + f_m) = 2f_m(\beta + 1) \]
+
+\subsubsection*{Calcul :}
+Avec $f_m = 10^4 \text{ Hz}$ (soit $10 \text{ kHz}$) et $\beta = 6$ :
+\[ B_{Carson} = 2 \cdot 10^4 \cdot (6 + 1) = 140 \text{ kHz} \]
+
+
+\subsubsection*{Comparaison :}
+On remarque que pour ce critère d'amplitude ($> 0,1$), la largeur de bande occupée est exactement égale à celle prédite par la règle de Carson.
+
+\subsection*{6) Puissance transmise}
+
+La puissance totale d'un signal FM est constante et vaut :
+\[ P_{tot} = \frac{A_p^2}{2R} \]
+
+Pour $\beta = 6$, la puissance des termes conservés (raies significatives) est donnée par :
+\[ P_{utile} = \frac{A_p^2}{2R} \left[ J_0^2(6) + 2 \sum_{n=1}^{7} J_n^2(6) \right] \]
+
+\subsubsection*{Note théorique :}
+En théorie, si l'on prend suffisamment de termes, la somme des carrés des coefficients de Bessel tend vers 1 ($\sum_{n=-\infty}^{+\infty} J_n^2(\beta) = 1$). Avec $n=7$, la valeur calculée est très proche de la puissance totale théorique. 
+
+Par exemple, si $R = 5\Omega$ et selon vos paramètres, vous devriez trouver une valeur proche de $0,1 \text{ W}$.
+
+ \section*{Problème 3 : Modulation du signal TV}
+\subsection*{1) Équation du signal chrominance $s(t)$}
+$s(t) = D_b(t) \cos(2\pi f_p t) + D_r(t) \sin(2\pi f_p t)$ \\
+\fbox{$s(t) = d_b \cos(2\pi f_b t) \cos(2\pi f_p t) + d_r \cos(2\pi f_r t) \sin(2\pi f_p t)$}
+
+\subsection*{2) Représentation du spectre}
+Les composantes fréquentielles sont : $\{f_p \pm f_b, f_p \pm f_r, f_p\}$.
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, scale=0.9]
+    % Axes
+    \draw[->] (-1,0) -- (8,0) node[right] {$f$};
+    \draw[->] (0,0) -- (0,4.5) node[above] {$S(f)$};
+    % Raie centrale
+    \draw[->, ultra thick] (4,0) -- (4,4) node[above] {$f_p$};
+    % Raies db
+    \draw[->, blue] (1.5,0) -- (1.5,2.5) node[above] {$\frac{d_b}{2}$};
+    \draw[->, blue] (6.5,0) -- (6.5,2.5) node[above] {$\frac{d_b}{2}$};
+    % Raies dr
+    \draw[->, red] (2.8,0) -- (2.8,1.8) node[above] {$\frac{d_r}{2}$};
+    \draw[->, red] (5.2,0) -- (5.2,1.8) node[above] {$\frac{d_r}{2}$};
+    % Labels axes
+    \node[below, scale=0.8] at (1.5,0) {$f_p-f_b$};
+    \node[below, scale=0.8] at (2.8,0) {$f_p-f_r$};
+    \node[below, scale=0.8] at (5.2,0) {$f_p+f_r$};
+    \node[below, scale=0.8] at (6.5,0) {$f_p+f_b$};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{3) Filtrage et signal résultant $s_p(t)$}
+\paragraph{a) Opération :} C'est un filtrage \textbf{passe-haute}.
+\paragraph{b) Spectre résultant :} On élimine les basses fréquences ($f < f_p$).
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, scale=0.8]
+    \draw[->] (-1,0) -- (6,0) node[right] {$f$};
+    \draw[->] (0,0) -- (0,4) node[above] {$S_p(f)$};
+    \draw[->, thick] (1,0) -- (1,3.5) node[above] {$f_p$};
+    \draw[->, red] (2.5,0) -- (2.5,1.8) node[above] {$f_p+f_r$};
+    \draw[->, blue] (4.5,0) -- (4.5,2.5) node[above] {$f_p+f_b$};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{c) Équation mathématique :}
+\fbox{$s_p(t) = \frac{d_b}{2} \cos(2\pi(f_p+f_b)t) + \frac{d_r}{2} \cos(2\pi(f_p+f_r)t)$}
+
+\paragraph{d) Remarque :} 
+Cette modulation est une modulation d'amplitude de type \textbf{Modulation d'Amplitude à Bande Latérale Unique (BLU)}.
+
+\subsection*{II -- Démodulation du signal TV}
+
+\subsection*{1) Calcul de $S_a$ et $S_b$}
+
+\[
+S_{\text{ph}}(t) = d_r \sin(2\pi f_p t) + d_b \cos(2\pi f_p t)
+\]
+
+\subsection*{Calcul de $S_a$}
+
+$S_{filtre}(t) = d_r \sin(2\pi f_1 t) + d_b \cos(2\pi f_2 t)$
+
+\subsection*{* calcul de $S_a$}
+
+$S_a = S_{filtre} \times \sin(2\pi f_p t)$
+
+$= \left( d_r \sin(2\pi f_1 t) + d_b \cos(2\pi f_2 t) \right) \sin(2\pi f_p t)$
+
+$= d_r \sin(2\pi f_1 t) \sin(2\pi f_p t) + d_b \cos(2\pi f_2 t) \sin(2\pi f_p t)$
+
+Or on a : 
+$\begin{cases} 
+\sin a \sin b = \frac{1}{2} [\cos(a-b) - \cos(a+b)] \\
+\cos a \sin b = \frac{1}{2} [\sin(a+b) - \sin(a-b)] 
+\end{cases}$
+et 
+$\begin{cases} 
+f_1 = f_p + f_r \\
+f_2 = f_p + f_b 
+\end{cases}$
+
+$S_a = \frac{d_r}{2} \left[ \cos(2\pi(f_p + f_r - f_p)t) - \cos(2\pi(f_p + f_r + f_p)t) \right] + \frac{d_b}{2} \left[ \sin(2\pi(f_p + f_b + f_p)t) - \sin(2\pi(f_p + f_b - f_p)t) \right]$
+
+$S_a = \frac{d_r}{2} \left[ \cos(2\pi f_r t) - \cos(2\pi(2f_p + f_r)t) \right] + \frac{d_b}{2} \left[ \sin(2\pi(2f_p + f_b)t) - \sin(2\pi f_b t) \right]$
+
+\subsection*{* calcul de $S_b$}
+
+$S_b = S_{filtre} \times \cos(2\pi f_p t)$
+
+
+
+\subsection*{* Développement de $S_b$}
+
+$S_b = (d_r \sin(2\pi f_1 t) + d_b \cos(2\pi f_2 t)) \times \cos(2\pi f_p t)$
+
+$= d_r \sin(2\pi f_1 t) \cos(2\pi f_p t) + d_b \cos(2\pi f_2 t) \cos(2\pi f_p t)$ 
+
+Or $\begin{cases} f_1 = f_p + f_r \\ f_2 = f_p + f_b \end{cases}$
+
+$= \frac{d_r}{2} [\sin(2\pi(f_p + f_r + f_p)t) + \sin(2\pi(f_p + f_r - f_p)t)] + \frac{d_b}{2} [\cos(2\pi(f_p + f_b + f_p)t) + \cos(2\pi(f_p + f_b - f_p)t)]$
+
+$S_b = \frac{d_r}{2} [\sin(2\pi(2f_p + f_r)t) + \sin(2\pi f_r t)] + \frac{d_b}{2} [\cos(2\pi(2f_p + f_b)t) + \cos(2\pi f_b t)]$
+
+---
+
+\section*{2) En utilisant un filtre passe-bas, on élimine les hautes fréquences.}
+
+$S_a = \frac{d_r}{2} \cos(2\pi f_r t) - \frac{d_b}{2} \sin(2\pi f_b t)$ \quad et
+
+$S_b = \frac{d_r}{2} \sin(2\pi f_r t) + \frac{d_b}{2} \cos(2\pi f_b t)$
+
+\textbf{Conclusion :} oui, on peut récupérer $D_r(t)$ et $D_b(t)$.
+
+
+    
+    
+     \section*{Problème 4}
+
+\subsection*{1) Dessin du spectre}
+
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines = middle,
+    xlabel = {$f$ (kHz)},
+    ylabel = {$S(f)$},
+    xmin = 0, xmax = 25,
+    ymin = 0, ymax = 1.2,
+    xtick = {15, 19},
+    width=10cm, height=5cm,
+    every axis x label/.style={at={(current axis.right of origin)},anchor=north west},
+]
+\draw[thick, black] (axis cs:0,0) .. controls (axis cs:5,0.6) and (axis cs:10,0.6) .. (axis cs:15,0);
+
+
+% Pilote à 19 kHz
+\draw[->, ultra thick, black] (axis cs:19,0) -- (axis cs:19,0.8) node[above] {f};
+\end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines = middle,
+    xlabel = {$f$ (kHz)},
+    ylabel = {$S_{diff}(f)$},
+    xmin = 20, xmax = 60,
+    ymin = 0, ymax = 1.2,
+    xtick = {23, 38, 53},
+    width=10cm, height=5cm,
+    every axis x label/.style={at={(current axis.right of origin)},anchor=north west},
+]
+% Sous-porteuse supprimée à 38 kHz
+\draw[dashed, black] (axis cs:38,0) -- (axis cs:38,0.9);
+\draw[->, thick, black] (axis cs:38,0) -- (axis cs:38,0.7); % On dessine une petite flèche pour marquer l'emplacement
+
+% Bandes latérales (triangles)
+\draw[thick, black] (axis cs:23,0) -- (axis cs:37,0.6) -- (axis cs:37,0) -- cycle;
+\draw[thick, black] (axis cs:39,0) -- (axis cs:39,0.6) -- (axis cs:53,0) -- cycle;
+
+%\node[orange] at (axis cs:45,0.3) {$L-R$};
+\node at (axis cs:38,-0.15) {38};
+\end{axis}
+\end{tikzpicture}
+
+\vspace{1cm}
+
+\subsection*{2) Expressions temporelles des signaux $x_1(t)$ et $x_2(t)$}
+
+On a :
+\[
+\begin{cases}
+    x_1(t) = G + D \\
+    x_2(t) = G - D
+\end{cases}
+\]
+
+\begin{itemize}
+    \item $x_1(t) = V_G \cos(2\pi f_G t) + V_D \cos(2\pi f_D t)$
+    \item $x_2(t) = V_G \cos(2\pi f_G t) - V_D \cos(2\pi f_D t)$
+\end{itemize}
+
+\vspace{0.5cm}
+
+\subsection*{3) L'expression de $x_4(t)$, $x_5(t)$ et $s(t)$}
+
+\paragraph{$x_4(t)$}
+\[ x_4(t) = \cos(2\omega_0 t) \]
+
+\paragraph{$x_5(t)$}
+\[ x_5(t) = x_2(t) \cdot x_4(t) \]
+\[ x_5(t) = \left[ V_G \cos(\omega_G t) - V_D \cos(\omega_D t) \right] \cos(2\omega_0 t) \]
+
+\vspace{0.3cm}
+\noindent avec 
+$
+\begin{cases}
+    \omega_G = 2\pi f_G \\
+    \omega_D = 2\pi f_D
+\end{cases}
+$
+
+\begin{align*}
+    x_5(t) &= V_G \cos(2\omega_0 t) \cos(\omega_G t) - V_D \cos(2\omega_0 t) \cos(\omega_D t) \\
+    x_5(t) &= \frac{V_G}{2} \left[ \cos(2\omega_0 + \omega_G)t + \cos(2\omega_0 - \omega_G)t \right] - \frac{V_D}{2} \left[ \cos(2\omega_0 + \omega_D)t + \cos(2\omega_0 - \omega_D)t \right]
+\end{align*}
+
+\subsection*{* $s(t)$}
+\begin{align*}
+    s(t) &= x_1(t) + x_3(t) + x_5(t) \\
+    s(t) &= V_G \cos(\omega_G t) + V_D \cos(\omega_D t) + \cos(\omega_0 t) \\
+    &\quad + \frac{V_G}{2} \left[ \cos(2\omega_0 + \omega_G)t + \cos(2\omega_0 - \omega_G)t \right] \\
+    &\quad - \frac{V_D}{2} \left[ \cos(2\omega_0 + \omega_D)t + \cos(2\omega_0 - \omega_D)t \right]
+\end{align*}
+
+\subsection*{4) Tracé du spectre d'amplitude du signal stéréophonique $s(t)$}
+
+$s(t)$ a des composantes fréquentielles qui sont :
+\[
+\begin{cases}
+    \omega_0, \omega_G, \omega_D \\
+    2\omega_0 + \omega_G, 2\omega_0 - \omega_G \\
+    2\omega_0 + \omega_D, 2\omega_0 - \omega_D
+\end{cases}
+\Rightarrow 
+\begin{cases}
+    f_0, f_G, f_D \\
+    2f_0 + f_G, 2f_0 - f_G \\
+    2f_0 + f_D, 2f_0 - f_D
+\end{cases}
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2, >=stealth]
+    % Axes
+    \draw[->] (0,0) -- (9,0) node[right] {$f$};
+    \draw[->] (0,0) -- (0,3) node[above] {$|S(f)|$};
+
+    % Basses fréquences (fG, fD)
+    \draw[thick, blue] (0.5,0) -- (0.5,1.5) node[above] {$f_G, f_D$};
+    
+    % Pilote (f0)
+    \draw[thick, red, ->] (3,0) -- (3,2) node[above] {$f_0$};
+
+    % Bandes latérales autour de 2f0
+    \draw[dashed] (6,0) -- (6,0.5) node[below=5pt] {$2f_0$};
+    
+    % Composantes 2f0 +/- fG,fD
+    \draw[thick, blue] (5.2,0) -- (5.2,1) node[above] {\tiny $2f_0-f_G$};
+    \draw[thick, blue] (5.5,0) -- (5.5,0.8) node[above right] {\tiny $2f_0-f_D$};
+    
+    \draw[thick, blue] (6.5,0) -- (6.5,0.8) node[above left] {\tiny $2f_0+f_D$};
+    \draw[thick, blue] (6.8,0) -- (6.8,1) node[above] {\tiny $2f_0+f_G$};
+
+    % Légende sous l'axe
+    \node[below] at (0.5,-0.2) {\small BF};
+    \node[below] at (6,-0.2) {\small Signal DSB-SC};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{5) L'expression de $y_1(t)$, $y_2(t)$ et $y_3(t)$}
+
+\paragraph{* $y_1(t)$}
+\[ y_1(t) = x_2(t) \times x_4(t) \]
+
+\[ x_5(t) = V_G \cos(2\omega_0 t) \cos(\omega_G t) - V_D \cos(2\omega_0 t) \cos(\omega_D t) \]
+
+En utilisant l'identité $\cos(a)\cos(b) = \frac{1}{2}[\cos(a+b) + \cos(a-b)]$, on obtient :
+\[ x_5(t) = \frac{V_G}{2} \left[ \cos(2\omega_0 + \omega_G)t + \cos(2\omega_0 - \omega_G)t \right] - \frac{V_D}{2} \left[ \cos(2\omega_0 + \omega_D)t + \cos(2\omega_0 - \omega_D)t \right] \]
+
+\subsection*{* Signal composite $s(t)$}
+\[ s(t) = x_1(t) + x_3(t) + x_5(t) \]
+\[ s(t) = V_G \cos(\omega_G t) + V_D \cos(\omega_D t) + \cos(\omega_0 t) + x_5(t) \]
+
+\subsection*{4) Tracé du spectre d'amplitude du signal stéréophonique}
+Le signal $s(t)$ a des composantes fréquentielles qui sont :
+\[
+\begin{cases}
+    \omega_0, \omega_G, \omega_D \\
+    2\omega_0 + \omega_G, 2\omega_0 - \omega_G \\
+    2\omega_0 + \omega_D, 2\omega_0 - \omega_D
+\end{cases}
+\Rightarrow 
+\begin{cases}
+    f_0, f_G, f_D \\
+    2f_0 + f_G, 2f_0 - f_G \\
+    2f_0 + f_D, 2f_0 - f_D
+\end{cases}
+\]
+
+% Script TikZ pour le tracé du spectre
+\begin{center}
+\begin{tikzpicture}[scale=1.3, >=stealth]
+    % Axes
+    \draw[->] (0,0) -- (10,0) node[right] {$f$};
+    \draw[->] (0,0) -- (0,3.5) node[above] {$|S(f)|$};
+
+    % BF (fG, fD)
+    \draw[thick, blue] (0.4,0) -- (0.4,1.8) node[above] {\small $f_G$};
+    \draw[thick, blue] (0.8,0) -- (0.8,1.8) node[above] {\small $f_D$};
+    
+    % Pilote (f0)
+    \draw[thick, red, ->] (3.5,0) -- (3.5,2.5) node[above] {\small $f_0$};
+
+    % Signal DSB-SC autour de 2f0
+    \draw[dashed] (7,0) -- (7,0.5) node[below=5pt] {\small $2f_0$};
+    
+    \draw[thick, blue] (6.2,0) -- (6.2,1) node[above left] {\tiny $2f_0-f_G$};
+    \draw[thick, blue] (6.6,0) -- (6.6,0.8) node[above] {\tiny $2f_0-f_D$};
+    \draw[thick, blue] (7.4,0) -- (7.4,0.8) node[above] {\tiny $2f_0+f_D$};
+    \draw[thick, blue] (7.8,0) -- (7.8,1) node[above right] {\tiny $2f_0+f_G$};
+
+    \node[below] at (0.6,-0.3) {\textit{Basses fréquences}};
+    \node[below] at (7,-0.3) {\textit{Signal sous-porteuse}};
+\end{tikzpicture}
+\end{center}
+
+\section*{5) Expressions de $y_1(t)$, $y_2(t)$ et $y_3(t)$}
+\begin{itemize}
+    \item $y_1(t)$
+\end{itemize}
+
+\begin{equation}
+    y_1(t) = x_1(t) \times x_4(t)
+\end{equation}
+
+\begin{align*}
+    y_1(t) &= \left[ V_G \cos(\omega_G t) - V_D \cos(\omega_D t) \right] \cos(2\omega_0 t) \\
+    &= V_G \cos(2\omega_0 t) \cos(\omega_G t) - V_D \cos(2\omega_0 t) \cos(\omega_D t) \\
+    y_1(t) &= \frac{V_G}{2} \left[ \cos(2\omega_0 + \omega_G)t + \cos(2\omega_0 - \omega_G)t \right] - \frac{V_D}{2} \left[ \cos(2\omega_0 + \omega_D)t + \cos(2\omega_0 - \omega_D)t \right]
+\end{align*}
+
+En utilisant un filtre passe-bande on a :
+
+\begin{equation}
+    \boxed{y_1(t) = \frac{V_G}{2} \cos(2\omega_0 - \omega_G)t - \frac{V_D}{2} \cos(2\omega_0 - \omega_D)t}
+\end{equation}
+\paragraph{$y_2(t)$}
+\begin{equation}
+    \boxed{y_2(t) = \cos(2\omega_0 t)}
+\end{equation}
+
+\paragraph{$y_3(t)$}
+\begin{align}
+    y_3(t) &= y_1(t) \times y_2(t) \\
+    y_3(t) &= \left[ \frac{V_G}{2} \cos(2\omega_0 - \omega_G)t - \frac{V_D}{2} \cos(2\omega_0 - \omega_D)t \right] \cos(2\omega_0 t)
+\end{align}
+
+Développement par linéarisation trigonométrique :
+\begin{align*}
+    y_3(t) &= \frac{V_G}{2} \left[ \cos(2\omega_0 - \omega_G)t \cos(2\omega_0 t) \right] - \frac{V_D}{2} \left[ \cos(2\omega_0 - \omega_D)t \cos(2\omega_0 t) \right] \\
+    &= \frac{V_G}{4} \left[ \cos(2\omega_0 - \omega_G + 2\omega_0)t + \cos(2\omega_0 - \omega_G - 2\omega_0)t \right] - \frac{V_D}{4} \left[ \cos(2\omega_0 - \omega_D + 2\omega_0)t + \cos(2\omega_0 - \omega_D - 2\omega_0)t \right] \\
+    &= \frac{V_G}{4} \left[ \cos(4\omega_0 - \omega_G)t + \cos(-\omega_G t) \right] - \frac{V_D}{4} \left[ \cos(4\omega_0 - \omega_D)t + \cos(-\omega_D t) \right] \\
+    &= \frac{V_G}{4} \left[ \cos(4\omega_0 - \omega_G)t + \cos(\omega_G t) \right] - \frac{V_D}{4} \left[ \cos(4\omega_0 - \omega_D)t + \cos(\omega_D t) \right]
+\end{align*}
+
+L'expression finale réorganisée est :
+\begin{equation}
+    \boxed{y_3(t) = \frac{V_G}{4} \cos(\omega_G t) - \frac{V_D}{4} \cos(\omega_D t) + \frac{V_G}{4} \cos(4\omega_0 - \omega_G)t - \frac{V_D}{4} \cos(4\omega_0 - \omega_D)t}
+\end{equation}
+\section*{6) Expressions de $y_4(t)$ et $y_5(t)$}
+
+\paragraph{Signal $y_4(t)$}
+$y_4(t)$ est égal à $y_3(t)$, mais après l'application d'un \textbf{filtre passe-bas}. On élimine ainsi les hautes fréquences ($4\omega_0 - \omega_G$ et $4\omega_0 - \omega_D$), ce qui nous donne :
+
+\begin{equation}
+    \boxed{y_4(t) = \frac{V_G}{4} \cos(\omega_G t) - \frac{V_D}{4} \cos(\omega_D t)}
+\end{equation}
+\subparagraph{Signal $y_5(t)$}
+Le signal $y_5(t)$ est égal au signal $x_4(t)$ car on utilise un filtre passe-bas  :
+\begin{align}
+    y_5(t) &= x_4(t) = G(t) + D(t) \\
+    \boxed{y_5(t) = V_G \cos(\omega_G t) + V_D \cos(\omega_D t)}
+\end{align}
+
+\section*{7) L'expression de $y_6(t)$ et $y_7(t)$}
+
+\subparagraph{Signal $y_6(t)$ (Récupération du canal Gauche)}
+En effectuant la somme (après ajustement des amplitudes), on isole $V_G$ :
+\begin{align*}
+    y_6(t) &= y_5(t) + y_4(t) \\
+    &= V_G \cos(\omega_G t) + V_D \cos(\omega_D t) + V_G \cos(\omega_G t) - V_D \cos(\omega_D t) \\
+    \boxed{y_6(t) = 2 V_G \cos(\omega_G t)}
+\end{align*}
+
+\subparagraph{Signal $y_7(t)$ (Récupération du canal Droite)}
+En effectuant la différence, on isole $V_D$ :
+\begin{align*}
+    y_7(t) &= y_5(t) - y_4(t) \\
+    &= V_G \cos(\omega_G t) + V_D \cos(\omega_D t) - V_G \cos(\omega_G t) + V_D \cos(\omega_D t) \\
+    \boxed{y_7(t) = 2 V_D \cos(\omega_D t)}
+\end{align*}
+
+\end{document}
+
+\section*{8) Signal entendu par l'audio}
+Comme l'oreille n'est pas sensible aux signaux dont la fréquence est supérieure à 15~kHz, on a :
+\begin{align*}
+    s(t) &= x_1(t) = G(t) + D(t) \\
+    \boxed{s(t) = V_G \cos(\omega_G t) + V_D \cos(\omega_D t)}
+\end{align*}

@@ -1,0 +1,53 @@
+\babel@toc {french}{}\relax 
+\contentsline {chapter}{Introduction générale}{3}{}%
+\contentsline {chapter}{\numberline {1}Modulation AM et FM}{4}{}%
+\contentsline {section}{\numberline {1.1}Modulation AM}{4}{}%
+\contentsline {subsection}{\numberline {1.1.1} a,Expression du signal modulé AM}{4}{}%
+\contentsline {subsection}{\numberline {1.1.2}Analyse des tracés du signal modulé}{6}{}%
+\contentsline {subsubsection}{Tracé du signal modulé}{6}{}%
+\contentsline {subsubsection}{Tracé de \(x(t)+K\)}{7}{}%
+\contentsline {subsubsection}{Tracé du signal modulé en faisant varier l’indice de modulation \(m\)}{8}{}%
+\contentsline {subsection}{\numberline {1.1.3}Analyse des tracés du spectre du signal modulé}{9}{}%
+\contentsline {subsubsection}{Tracé du spectre du signal modulé}{9}{}%
+\contentsline {subsubsection}{Tracé du spectre du signal modulé en faisant varier \(m\)}{11}{}%
+\contentsline {subsection}{\numberline {1.1.4}Démodulation du signal AM}{12}{}%
+\contentsline {subsubsection}{Signal modulé et signal démodulé}{14}{}%
+\contentsline {section}{\numberline {1.2}Modulation FM}{14}{}%
+\contentsline {subsection}{\numberline {1.2.1}Expression du signal modulé FM}{14}{}%
+\contentsline {subsection}{\numberline {1.2.2}Excursion en fréquence et indice de modulation}{15}{}%
+\contentsline {subsection}{\numberline {1.2.3}Analyse des tracés}{16}{}%
+\contentsline {subsubsection}{Tracé du signal modulé FM}{16}{}%
+\contentsline {subsubsection}{Spectre d’amplitude du signal modulé FM}{17}{}%
+\contentsline {section}{\numberline {1.3}Démodulation cohérente avec problème de synchronisation}{19}{}%
+\contentsline {subsection}{\numberline {1.3.1}Réalisation de la démodulation AM et FM}{19}{}%
+\contentsline {subsection}{\numberline {1.3.2}Tracé des signaux}{20}{}%
+\contentsline {chapter}{\numberline {2}Modulation FM}{21}{}%
+\contentsline {section}{\numberline {2.1}Objectifs}{21}{}%
+\contentsline {section}{\numberline {2.2}Préparation}{21}{}%
+\contentsline {subsection}{\numberline {2.2.1}Expression d’un signal modulé en fréquence (FM)}{21}{}%
+\contentsline {subsection}{\numberline {2.2.2}Cas d’un signal modulant sinusoïdal}{21}{}%
+\contentsline {subsubsection}{Fréquence instantanée du signal FM}{22}{}%
+\contentsline {subsubsection}{Excursion maximale en fréquence}{22}{}%
+\contentsline {subsubsection}{Indice de modulation FM}{22}{}%
+\contentsline {subsection}{\numberline {2.2.3}Fréquence instantanée du signal FM}{22}{}%
+\contentsline {subsection}{\numberline {2.2.4}Différence entre la modulation FM étroite (NFM) et la modulation FM large (WFM)}{23}{}%
+\contentsline {subsubsection}{Modulation FM étroite (NFM)}{23}{}%
+\contentsline {subsubsection}{Modulation FM large (WFM)}{23}{}%
+\contentsline {subsection}{\numberline {2.2.5}Bande de Carson}{23}{}%
+\contentsline {subsection}{\numberline {2.2.6}Cohérence entre la bande de base stéréo et l’espacement de 200~kHz}{24}{}%
+\contentsline {subsubsection}{Analyse de la cohérence}{25}{}%
+\contentsline {section}{\numberline {2.3}Analyse théorique du signal FM sous Matlab}{25}{}%
+\contentsline {subsection}{\numberline {2.3.1}Analyse des tracés}{25}{}%
+\contentsline {subsubsection}{Tracé du signal modulant \(x(t)\)}{25}{}%
+\contentsline {subsubsection}{Tracé du signal modulé FM}{26}{}%
+\contentsline {subsubsection}{Tracé du signal modulé en faisant varier la déviation de fréquence}{27}{}%
+\contentsline {subsubsection}{Tracé du spectre d’amplitude du signal modulé FM}{28}{}%
+\contentsline {subsubsection}{Tracé du spectre en faisant varier la déviation de fréquence}{28}{}%
+\contentsline {subsubsection}{Occupation spectrale du signal FM (règle de Carson)}{28}{}%
+\contentsline {subsubsection}{Tracé du signal modulant \(x(t)\) et du signal démodulé \(x_2(t)\)}{31}{}%
+\contentsline {subsection}{\numberline {2.3.2}Réalisation de la démodulation du signal FM}{31}{}%
+\contentsline {subsubsection}{Tracé des signaux}{32}{}%
+\contentsline {section}{\numberline {2.4}Démodulation FM en présence du bruit}{33}{}%
+\contentsline {subsection}{\numberline {2.4.1}Analyse des tracés}{33}{}%
+\contentsline {subsubsection}{Tracé des signaux}{33}{}%
+\contentsline {chapter}{Conclusion générale}{35}{}%

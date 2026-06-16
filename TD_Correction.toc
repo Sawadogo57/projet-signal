@@ -1,0 +1,18 @@
+\babel@toc {french}{}\relax 
+\contentsline {paragraph}{* En dB}{12}{}%
+\contentsline {paragraph}{* En dBm}{12}{}%
+\contentsline {paragraph}{* Les différentes composantes fréquentielles}{13}{}%
+\contentsline {paragraph}{* Les différentes composantes de ce signal}{14}{}%
+\contentsline {paragraph}{a) Opération :}{16}{}%
+\contentsline {paragraph}{b) Spectre résultant :}{16}{}%
+\contentsline {paragraph}{c) Équation mathématique :}{16}{}%
+\contentsline {paragraph}{d) Remarque :}{16}{}%
+\contentsline {paragraph}{$x_4(t)$}{18}{}%
+\contentsline {paragraph}{$x_5(t)$}{18}{}%
+\contentsline {paragraph}{* $y_1(t)$}{19}{}%
+\contentsline {paragraph}{$y_2(t)$}{21}{}%
+\contentsline {paragraph}{$y_3(t)$}{21}{}%
+\contentsline {paragraph}{Signal $y_4(t)$}{21}{}%
+\contentsline {subparagraph}{Signal $y_5(t)$}{22}{}%
+\contentsline {subparagraph}{Signal $y_6(t)$ (Récupération du canal Gauche)}{22}{}%
+\contentsline {subparagraph}{Signal $y_7(t)$ (Récupération du canal Droite)}{22}{}%
